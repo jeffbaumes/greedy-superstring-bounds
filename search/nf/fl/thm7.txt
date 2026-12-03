@@ -1,0 +1,14 @@
+root abcdef K=8 runs 43799994 open 783113 open&e1>0 1 | best e1 anywhere 1
+  best e1 (open) 1: abcdefabcd bcdefabcdef defabcdefa cbacacabbbcdefabcdccbacacabbbcdefabcd defabcdefcbacacabbbdefabcdefcbacacabb ddbcdefbcdefacdbcdefbcdef abcdaebfedab abcdecbcdefabfcbcdecbcdefa | G=140 W=104 nB=4 open=1 chg=16 w=6 m=3 e0=7 e1=1
+  best e0 (open) 7: abcdefabcd bcdefabcdef defabcdefa cbacacabbbcdefabcdccbacacabbbcdefabcd defabcdefcbacacabbbdefabcdefcbacacabb ddbcdefbcdefacdbcdefbcdef abcdaebfedab abcdecbcdefabfcbcdecbcdefa | G=140 W=104 nB=4 open=1 chg=16 w=6 m=3 e0=7 e1=1
+root abcdefgh K=10 runs 45836076 open 971874 open&e1>0 0 | best e1 anywhere 0
+  best e1 (open) 0: abcdefghabcd bcdefghabcdefg efghabcdefgh cafffcgghgbbcdefghabcdccafffcgghgbbcdefghabcd efghabcdefgcafffcgghgbaefghabcdefgcafffcgghg efghabcfeecbefghabcfd bdcegcgab | G=127 W=83 nB=4 open=1 chg=11 w=8 m=2 e0=2 e1=0
+  best e0 (open) 8: abcdefghabcd cdefghabcdef efghabcdefgh ggfgdfaecfbbcdefghabcdgggfgdfaecfbbcdefghabcd efghabcdefgggfgdfaecfbgefghabcdefgggfgdfaecf abgdefgh cdcf ecb | G=112 W=69 nB=5 open=1 chg=18 w=8 m=3 e0=8 e1=0
+root abcd K=7 runs 55837482 open 331282 open&e1>0 0 | best e1 anywhere 0
+  best e1 (open) -1: bcdabcda cdabcdab daaccbdbcdabcdddaaccbdbcdabcd cdabcdadaaccbdacdabcdadaaccbd abcdabcd cdaddb | G=68 W=40 nB=3 open=1 chg=13 w=4 m=3 e0=3 e1=-1
+  best e0 (open) 3: bcdabcda cdabcdab daaccbdbcdabcdddaaccbdbcdabcd cdabcdadaaccbdacdabcdadaaccbd abcdabcd cdaddb | G=68 W=40 nB=3 open=1 chg=13 w=4 m=3 e0=3 e1=-1
+root abcdef K=7 runs 40034598 open 758710 open&e1>0 31 | best e1 anywhere 2
+  best e1 (open) 2: abcdefabc bcdefabcde defabcdef defdfddfbcdefabcddefdfddfbcdefabc defabcdedefdfddfedefabcdedefdfddf fdaaaadc dbeffaeeffabc defffafd | G=99 W=67 nB=4 open=1 chg=8 w=6 m=2 e0=2 e1=2
+  best e0 (open) 7: abcdefabc bcdefabcde defabcdef bfdeeddfbcdefabcbbfdeeddfbcdefabc defabcdebfdeeddffdefabcdebfdeeddf fabcdeebcdefbfabcdeebcde bcfdaaedef | G=105 W=63 nB=4 open=1 chg=14 w=6 m=3 e0=7 e1=1
+
+[exited with code 0]

@@ -289,3 +289,8 @@ Lean: machine-checked end to end with no outside assumption (`SCS.FH.greedy_five
 
 Third attempt on the open class (PROOF_52.md, last section): new target (SHARP), each cycle that is not B costs 2w + min(charge, w). It implies 5/2 with no exception; attack on hub-sharing blocks: supremum 0, at most -0.40 with open cycles.
 A credit version of the potential proves it when all cuts of a cycle are made at once (one extra lap of D), and leaves one sub-case when a cycle is cut exactly twice (hand argument, not complete).
+
+Fourth attempt (PROOF_52.md, last section): the leftover two-cut sub-case closes by hand (under one condition), but the mirror-image split costs 2w + charge, so the credit plan fails. At the node level (loops taken as single strings) the proved cost 2w + charge is tight even for open cycles cut twice, also when D's own strings are in the
+starting path (8 explicit strings, two independent programs). A proof of 5/2 for the open class must use how the loops' strings are hosted. Hub attack extended with weightless cycles (nf11.cpp): sup of (SHARP) still exactly 0; the open-class ties come from one harmless global light cycle (next paragraph). No ratio above 12/5.
+
+Hub attack with light cycles, common and private to a block (nf12, nf13): (SHARP) supremum exactly 0, best ratio exactly 12/5 (the published block). With a private light cycle cut, the best score per block is at most minus one token on all 27 hosts and the best ratio 1.83 (362 million evaluations). The earlier open-class ties come from one harmless global light cycle. Nothing above 12/5.

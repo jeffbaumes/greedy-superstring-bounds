@@ -1,0 +1,54 @@
+thm -0.3333 0.9776 ABP runs=70 hits=1 ev/s=160340 | all: J -0.3333 ratio 1.9167 | open runs 182285: J -0.3333 ratio 1.6667 | state J -0.4167 ratio 1.6667 open 0.000 chg 0.083 conf 1.6667
+   private cut: 5141933 evals J -0.3333 ratio 1.6667 | private open: 1489 evals J -0.5000 ratio 1.6667
+thm 0.0000 1.2181 APB runs=47 hits=1 ev/s=107642 | all: J 0.0000 ratio 2.0000 | open runs 197744: J 0.0000 ratio 2.0000 | state J -0.3333 ratio 1.6667 open 0.000 chg 0.333 conf 1.6667
+   private cut: 3416048 evals J -0.3333 ratio 1.7500 | private open: 1384 evals J -0.5833 ratio 1.6667
+thm -0.2500 0.8824 ABPB runs=74 hits=1 ev/s=151500 | all: J -0.2500 ratio 1.7500 | open runs 309695: J -0.2500 ratio 1.7500 | state J -0.2500 ratio 1.0000 open 0.000 chg 0.250 conf 1.0000
+   private cut: 4198780 evals J -0.2500 ratio 1.5625 | private open: 4490 evals J -0.2500 ratio 1.5000
+thm 0.0000 0.8750 APBB runs=70 hits=1 ev/s=142971 | all: J 0.0000 ratio 2.0000 | open runs 206966: J 0.0000 ratio 2.0000 | state J -0.2500 ratio 1.2500 open 0.000 chg 0.250 conf 1.2500
+   private cut: 4192911 evals J -0.2500 ratio 1.5000 | private open: 4979 evals J -0.5000 ratio 1.5000
+thm -0.2500 1.2235 ABBP runs=69 hits=1 ev/s=157520 | all: J -0.2500 ratio 2.0000 | open runs 78599: J -0.2500 ratio 2.0000 | state J -0.2500 ratio 1.7500 open 0.000 chg 0.250 conf 1.7500
+   private cut: 5591469 evals J -0.2500 ratio 1.7500 | private open: 4090 evals J -0.5000 ratio 1.5000
+thm -0.2000 0.9193 AABAP runs=37 hits=1 ev/s=99606 | all: J -0.2000 ratio 2.0000 | open runs 335347: J -0.2000 ratio 2.0000 | state J -0.4000 ratio 1.4000 open 0.000 chg 0.200 conf 1.4000
+   private cut: 2094807 evals J -0.2000 ratio 1.4000 | private open: 1218 evals J -0.4000 ratio 1.4000
+thm 0.0000 1.1484 AAPAB runs=61 hits=1 ev/s=102763 | all: J 0.0000 ratio 2.0000 | open runs 332332: J -0.2000 ratio 1.8000 | state J -0.2000 ratio 1.0000 open 0.200 chg 0.400 conf 1.0000
+   private cut: 2601821 evals J -0.2000 ratio 1.4500 | private open: 13898 evals J -0.2000 ratio 1.4000
+thm -0.2000 1.1000 ABPBP runs=69 hits=1 ev/s=162127 | all: J -0.2000 ratio 1.8000 | open runs 144179: J -0.2000 ratio 1.8000 | state J -0.2000 ratio 1.6000 open 0.000 chg 0.200 conf 1.6000
+   private cut: 4120563 evals J -0.2000 ratio 1.8000 | private open: 12105 evals J -0.2000 ratio 1.6000
+thm -0.2500 1.0865 APAP runs=55 hits=1 ev/s=142870 | all: J -0.2500 ratio 1.7500 | open runs 268721: J -0.2500 ratio 1.7500 | state J -0.2500 ratio 1.5000 open 0.000 chg 0.250 conf 1.5000
+   private cut: 4469638 evals J -0.2500 ratio 1.5000 | private open: 69793 evals J -0.2500 ratio 1.5000
+thm -0.2000 1.0506 AAPAP runs=41 hits=1 ev/s=135627 | all: J -0.2000 ratio 1.8000 | open runs 511433: J -0.2000 ratio 1.6000 | state J -0.2000 ratio 1.0000 open 0.000 chg 0.200 conf 1.0000
+   private cut: 2949879 evals J -0.2000 ratio 1.6000 | private open: 385494 evals J -0.2000 ratio 1.6000
+thm -0.3333 0.9233 APP runs=68 hits=1 ev/s=168156 | all: J -0.3333 ratio 1.6667 | open runs 504152: J -0.3333 ratio 1.6667 | state J -0.3333 ratio 1.3333 open 0.333 chg 0.667 conf 1.3333
+   private cut: 4862050 evals J -0.3333 ratio 1.6667 | private open: 293364 evals J -0.3333 ratio 1.6667
+thm -0.2500 0.9957 ABPP runs=83 hits=1 ev/s=144238 | all: J -0.2500 ratio 1.7500 | open runs 168170: J -0.2500 ratio 1.7500 | state J -0.3750 ratio 1.5000 open 0.000 chg 0.063 conf 1.5000
+   private cut: 4424355 evals J -0.2500 ratio 1.5625 | private open: 1497 evals J -0.5000 ratio 1.5000
+thm -0.2000 1.0924 APBPQ runs=35 hits=1 ev/s=94976 | all: J -0.2000 ratio 2.0000 | open runs 285728: J -0.2000 ratio 2.0000 | state J -0.3500 ratio 1.6500 open 0.000 chg 0.000 conf 1.5667
+   private cut: 1817194 evals J -0.2000 ratio 1.6500 | private open: 6907 evals J -0.3500 ratio 1.6500
+thm -0.1667 1.0000 APQ runs=65 hits=1 ev/s=151515 | all: J -0.1667 ratio 2.0000 | open runs 130202: J -0.3333 ratio 1.6667 | state J -0.3333 ratio 1.6667 open 0.000 chg 0.333 conf 1.6667
+   private cut: 5241423 evals J -0.3333 ratio 1.7500 | private open: 1360 evals J -0.5833 ratio 1.6667
+thm -0.2500 1.2022 ABPQ runs=68 hits=1 ev/s=150342 | all: J -0.2500 ratio 1.7500 | open runs 78942: J -0.2500 ratio 1.7500 | state J -0.2500 ratio 1.5000 open 0.000 chg 0.250 conf 1.5000
+   private cut: 4937096 evals J -0.2500 ratio 1.5625 | private open: 376 evals J -0.5000 ratio 1.5625
+thm -0.2500 0.8893 A2PP runs=80 hits=1 ev/s=166160 | all: J -0.2500 ratio 1.7500 | open runs 150651: J -0.2500 ratio 1.7500 | state J -0.2500 ratio 1.0000 open 0.000 chg 0.250 conf 1.0000
+   private cut: 6093517 evals J -0.2500 ratio 1.5000 | private open: 15405 evals J -0.6250 ratio 1.3750
+thm 0.0000 0.6812 A2BP runs=74 hits=1 ev/s=155265 | all: J 0.0000 ratio 2.0000 | open runs 178089: J 0.0000 ratio 2.0000 | state J -0.5000 ratio 1.2500 open 0.000 chg 0.250 conf 1.2500
+   private cut: 5499269 evals J -0.5000 ratio 1.5000 | private open: 5 evals J -1.0000 ratio 1.0000
+thm 0.0000 0.9123 ABBPP runs=49 hits=1 ev/s=145258 | all: J 0.0000 ratio 2.0000 | open runs 76007: J -0.4000 ratio 1.8000 | state J -0.6500 ratio 1.6000 open 0.000 chg 0.200 conf 1.6000
+   private cut: 4626119 evals J -0.4000 ratio 1.6000 | private open: 246 evals J -0.6000 ratio 1.6000
+thm -0.2000 1.0264 APAPB runs=46 hits=1 ev/s=127679 | all: J -0.2000 ratio 1.8000 | open runs 246842: J -0.2000 ratio 1.8000 | state J -0.5000 ratio 1.6000 open 0.000 chg 0.050 conf 1.6000
+   private cut: 2931289 evals J -0.2000 ratio 1.6000 | private open: 63957 evals J -0.2000 ratio 1.6000
+thm 0.0000 1.1810 A2P3P3 runs=58 hits=1 ev/s=143823 | all: J 0.0000 ratio 2.0000 | open runs 417955: J 0.0000 ratio 2.0000 | state J -0.3750 ratio 1.6250 open 0.000 chg 0.250 conf 1.6250
+   private cut: 3892806 evals J -0.3750 ratio 1.6250 | private open: 51 evals J -0.9687 ratio 1.6250
+thm -0.1667 1.5890 AABABP runs=68 hits=1 ev/s=144722 | all: J -0.1667 ratio 1.8333 | open runs 214842: J -0.1667 ratio 1.8333 | state J -0.2083 ratio 1.8333 open 0.000 chg 0.125 conf 1.8333
+   private cut: 2599290 evals J -0.1667 ratio 1.8333 | private open: 12925 evals J -0.1667 ratio 1.3333
+thm -0.2000 1.0569 ABABP runs=64 hits=1 ev/s=156865 | all: J -0.2000 ratio 1.8000 | open runs 147739: J -0.2000 ratio 1.6000 | state J -0.2000 ratio 1.2000 open 0.000 chg 0.200 conf 1.2000
+   private cut: 3797874 evals J -0.2000 ratio 1.4000 | private open: 18001 evals J -0.4000 ratio 1.4000
+thm -0.2500 1.0965 APPP runs=52 hits=1 ev/s=155207 | all: J -0.2500 ratio 1.7500 | open runs 151081: J -0.2500 ratio 1.7500 | state J -0.3750 ratio 1.5000 open 0.000 chg 0.250 conf 1.5000
+   private cut: 5056257 evals J -0.2500 ratio 1.5000 | private open: 61127 evals J -0.2500 ratio 1.5000
+thm -0.2000 1.0039 ABPPP runs=62 hits=1 ev/s=168189 | all: J -0.2000 ratio 1.8000 | open runs 234960: J -0.2000 ratio 1.8000 | state J -0.2000 ratio 1.0000 open 0.000 chg 0.200 conf 1.0000
+   private cut: 3960680 evals J -0.2000 ratio 1.6000 | private open: 32221 evals J -0.4000 ratio 1.4500
+thm -0.4000 0.7818 AABPP runs=45 hits=1 ev/s=149220 | all: J -0.4000 ratio 1.7000 | open runs 132153: J -0.4000 ratio 1.6000 | state J -0.5000 ratio 1.4000 open 0.000 chg 0.150 conf 1.4000
+   private cut: 3827336 evals J -0.4000 ratio 1.5000 | private open: 13290 evals J -0.4000 ratio 1.4000
+thm -0.2000 0.9133 ABAPP runs=65 hits=1 ev/s=142477 | all: J -0.2000 ratio 2.0000 | open runs 147259: J -0.2000 ratio 2.0000 | state J -0.5500 ratio 1.4500 open 0.000 chg 0.100 conf 1.2667
+   private cut: 3838295 evals J -0.2000 ratio 1.6000 | private open: 36572 evals J -0.2000 ratio 1.6000
+thm -0.4000 0.7655 A2BPP runs=67 hits=1 ev/s=150169 | all: J -0.4000 ratio 1.8000 | open runs 42709: J -0.4000 ratio 1.8000 | state J -0.6000 ratio 1.2000 open 0.000 chg 0.400 conf 1.2000
+   private cut: 6247517 evals J -0.5000 ratio 1.4000 | private open: 2129 evals J -0.6000 ratio 1.3000

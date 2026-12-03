@@ -1,0 +1,14 @@
+thm 0.0000 2.7214 ABB runs=10 hits=1 ev/s=25389 | all: J 0.0000 ratio 2.3333 | open runs 730: J -0.1667 ratio 2.0000 | state J 0.0000 ratio 2.3333 open 0.000 chg 0.000 conf 2.3333
+thm 0.0000 2.6324 AABAB runs=5 hits=1 ev/s=10787 | all: J 0.0000 ratio 2.2000 | open runs 303: J -0.4500 ratio 1.8000 | state J 0.0000 ratio 2.2000 open 0.000 chg 0.000 conf 2.2000
+thm 0.0000 2.4497 A2BB runs=6 hits=1 ev/s=23328 | all: J 0.0000 ratio 2.2500 | open runs 881: J -0.2500 ratio 1.7500 | state J 0.0000 ratio 2.2500 open 0.000 chg 0.000 conf 2.2500
+thm 0.0000 2.5236 ABBDB runs=6 hits=1 ev/s=23549 | all: J 0.0000 ratio 2.2000 | open runs 656: J -0.5000 ratio 1.8000 | state J -0.2000 ratio 2.2000 open 0.000 chg 0.000 conf 2.2000
+thm 0.0000 2.3871 A2B3B3 runs=9 hits=1 ev/s=26620 | all: J 0.0000 ratio 2.0000 | open runs 772: J -0.0937 ratio 2.0000 | state J -0.0937 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+thm 0.0000 2.9858 ABBB runs=5 hits=1 ev/s=17335 | all: J 0.0000 ratio 2.2500 | open runs 12185: J -0.3125 ratio 2.0000 | state J -0.3125 ratio 2.0000 open 0.000 chg 0.000 conf -9.0000
+thm 0.0000 2.3447 AABB runs=5 hits=1 ev/s=14043 | all: J 0.0000 ratio 2.0000 | open runs 2375: J -0.0625 ratio 2.0000 | state J -0.0625 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+thm 0.0000 2.7263 ABAB runs=8 hits=1 ev/s=16877 | all: J 0.0000 ratio 2.0000 | open runs 5608: J 0.0000 ratio 2.0000 | state J -0.6250 ratio 2.0000 open 0.000 chg -0.125 conf 2.0000
+thm 0.0000 2.2334 A3BB runs=14 hits=1 ev/s=35707 | all: J 0.0000 ratio 2.0000 | open runs 22: J -0.2000 ratio 1.8000 | state J -0.4000 ratio 1.8000 open 0.000 chg 0.000 conf 1.8000
+thm 0.0000 2.5651 A2B2B2 runs=9 hits=1 ev/s=21400 | all: J 0.0000 ratio 2.3333 | open runs 684: J -0.3333 ratio 1.6667 | state J 0.0000 ratio 2.3333 open 0.000 chg 0.000 conf 2.3333
+thm 0.0000 2.2890 AB2B2 runs=5 hits=1 ev/s=23167 | all: J 0.0000 ratio 2.0000 | open runs 1255: J -0.9000 ratio 1.6000 | state J -0.4000 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+thm -0.1667 2.2840 AABABB runs=4 hits=1 ev/s=12373 | all: J -0.1667 ratio 2.0000 | open runs 1114: J -0.5000 ratio 1.5000 | state J -0.3333 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+thm -0.2000 2.8843 ABCBB runs=7 hits=1 ev/s=20768 | all: J -0.2000 ratio 2.0000 | open runs 3281: J -0.4000 ratio 1.8000 | state J -0.9000 ratio 1.6000 open 0.000 chg 0.150 conf 1.6000
+thm 0.0000 2.4178 A2BAB runs=6 hits=1 ev/s=30755 | all: J 0.0000 ratio 2.0000 | open runs 40: J -1.1000 ratio 1.2000 | state J 0.0000 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000

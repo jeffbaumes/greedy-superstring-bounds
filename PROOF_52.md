@@ -132,7 +132,7 @@ on the key instead of deleting edges in order, and distinct primitive cycle word
 ## The open class, third attempt: credits (2026-12-02; not closed)
 **Target.** (SHARP) 2|G| <= OPT + sum_B (2 w_c + o_c) + sum_{other} (2 w_c + min(charge_c, w_c)), cover taken for greedy's own edge order.
 It implies 5/2 for every execution: the right side is at most OPT + 2W + sum_B o_c + W_A, and sum_B o_c <= OPT + W_B, so it is at most 2 OPT + 3W. Unlike (JM) it is not refuted for the coupled cover.
-Attack on hub-sharing blocks (nf10.cpp, core2.h): 12 hosts in open-class mode and 8 in plain mode, 70-80 s each, 4.7 million evaluations with an open cycle: supremum exactly 0 over everything, at most -0.40 in the open class.
+Attack on hub-sharing blocks (nf10.cpp, core2.h): 12 hosts in open-class mode and 8 in plain mode, 70-80 s each, 4.7 million evaluations with an open cycle: supremum exactly 0 over everything, at most -0.40 in the open class (an artefact of the search space: see the fourth attempt).
 Same limits as before (<= 11 strings per block, 4-block slopes).
 
 **Credits.** Let the arrangement be a set of links between nodes, each node with at most one in-link and one out-link; *cycles of links are allowed*, self-links are not. A link X -> Y has a credit
@@ -153,3 +153,40 @@ pieces can be joined in one path with total credit loss at most w. Total for D: 
  - NOT COVERED: alpha and beta together after such a merge (cost up to o beyond the slack). There the link p -> q' made by that merge has a factor of D^inf as overlap, and re-linking Q1 into it would cost at most w, but only if the overlap lengths are comparable;
    credits can have shrunk by then. Also not written out: the mirror-image entry and split, and the moves (c) and (e).
 So this is a plan for m = 2, not a proof.
+
+## The open class, fourth attempt: the remaining cases (2026-12-02; the credit plan fails)
+**Closed by hand: the sub-case "NOT COVERED" above.** Notation there: A_1 = b_1..t_1, A_2 = b_2..t_2, cut edges f_1 = (t_2 -> b_1), f_2 = (t_1 -> b_2), o = o(f_2), entry at b_1. First t_2 -> Y at overlap u (links Q -> z credit c,
+p -> Y credit c2, p != z, become p -> z), later X -> b_2 at v <= u with alpha (X -> Q, credit ca) and beta (Q -> X, credit cb <= v). Replace p -> z by p -> Q1 and Q1 -> z. Let d = |A_2| - o(f_2), so |A_1| - o(f_1) = w - d. By (T) through A_2,
+ov(t_1,z) >= c - d. X -> s(Q) has credit ca, so t_1 has an overlap ca + o - v with s(Q); by (T) through A_1 t_2 has one of length ca + o - v - (w-d) <= u; since p and t_2 share the first c2 letters of Y, ov(p,s(Q)) >= c2 + (ca + o - v - (w-d)) - u.
+Adding up, merge and split together cost at most o - v + cb - u + w <= w. No assumption on comparable lengths. (Algebra brute-forced: 242,760 parameter sets, maximum exactly w.) Condition: the link p -> z is untouched between the two moves.
+
+**The mirror split is a real obstruction; the plan fails.** Entry X0 -> A -> (rest of D), then A's other end t -> X, while X -> X0 is a link of the arrangement. The node X0 A X drops that link; nothing in D repays it. Cost 2w + (cut overlap), not 3w. Checked on explicit strings
+(gadget.py; 2 cuts, w = 2, all overlaps 12: excess over the ledger 2|G| <= ||N0|| + OPT(N0) + sum(2w + min(charge,w)) is 10, and 8 with OPT(N0 u S_D); N0 = paths of the cycles in B, S_D = strings of the other cycles).
+So (SHARP) has no proof by this ledger, with or without S_D in the starting path. (SHARP) as a statement about strings is NOT refuted: these instances have isolated loops, hence starting slack. That gadget is not in the open class (charge = o_D), so 5/2 is proved there.
+
+**In the open class the proved bound is tight at the step level.** gadget2.py: D = {s1,s2,s3}, X0 -> s2 -> X, s3 -> s1 made last, X -> X0 rejected; w = 6, 8, 12, 16. 2|G| = ||N0|| + OPT(N0) + 2w + charge exactly (excess 0). Hence also
+2w + min(charge, max(o_D,w)) fails from N0, by 2, 3, 5, 7. In this shape the excess of charge over max(o_D,w) is at most about w/2, because s1 -> s3 must not beat the closing edge. With S_D in the start the same runs have excess -4 to -9.
+
+**(SM), also FALSE.** The next candidate was 2|G| <= ||N0|| + OPT(N0 u S_D) + sum_{other D} (2 w_D + min(charge_D, max(o_D, w_D))), which would imply 5/2 for every execution (OPT(N0 u S_D) <= OPT + W_B).
+Random and gadget-started searches (thm5, thm6) never exceeded -4 in the open class; a search started from the gadget2 instances (thm7.cpp, 500 s x 4 settings, about 2.8 million open evaluations) did: 32 open runs with positive excess, best +2. Example with m = 2, w = o_D = 6, charge 8:
+{abcdefabc, bcdefabcde, defabcdef, defdfddfbcdefabcddefdfddfbcdefabc, defabcdedefdfddfedefabcdedefdfddf, fdaaaadc, dbeffaeeffabc, defffafd}, |G| = 99, W = 67, OPT = 85. The extra strings let an optimal path contain D's strings at no cost
+(OPT(N0 u S_D) = OPT(N0)), and then 2|G| = ||N0|| + OPT(N0) + 2w + charge exactly. Confirmed by separate code (sm_check.py).
+
+**Consequence.** Among bounds of the form 2|G| <= ||N0|| + OPT(N0 [u S_D]) + sum of a cost per cycle depending on (w, o, charge), the proved cost 2w + charge cannot be lowered to 2w + min(charge, max(o,w)) even for m = 2. No argument that treats the loops as single strings (nodes)
+can prove 5/2 in the open class; it must use how the loops' own strings are hosted (the start: OPT(N0) <= OPT(S_B) + W_B being loose, or the cover inequality being loose, when an open cycle exists). Conversely, nothing here comes near 5/2: these runs have |G|/OPT about 1.2, because the loops are isolated.
+Whether both can be tight together, i.e. whether 5/2 fails, is open in both directions; (SHARP) and (JM) with maximal O_M as statements about strings remain unrefuted.
+
+**Many cuts do not add up (heuristic, checked on one instance).** The free ends and starts of D-phase that remain after the first cuts overlap each other up to a lap, so greedy merges them; only one pair per cycle can stay blocked. Four cuts, w = 4, overlaps 24 (gadget with two mirror splits): charge 72,
+excess for min(charge, max(o_D,w)) is -1, i.e. the actual cost is about one overlap, not three.
+
+**Attack with weightless cycles (nf11.cpp).** Earlier hub attacks could not represent a cycle of weight << overlap, so "at most -0.40 in the open class" was an artefact of the search space. nf11 adds filler strings (phases of one global run). 14 hosts x 4 settings x 40 s, 6.6 million evaluations with an open cycle (outputs in fl/), plus a 60 s calibration run on AABAB: J for (SHARP) has supremum exactly 0,
+now also reached inside the open class (ABAB; AABAB in the calibration run; leading order, 4-block slopes, not checked on expanded strings; only through a harmless global light cycle, see the next section), never above. Best ratio 2.33, best open ratio 2.0 (2.2 in the calibration run). Only one global run is modelled, not a separate one per block.
+
+## Hub attack with light cycles (2026-12-02; nf12.cpp, nf13.cpp + core3.h, chk12.py; no violation, nothing above 12/5)
+Model: hub blocks of gap words as before, plus filler strings (phases of a run of small period; weight 0 to leading order). Runs may be common, a second common kind, or private to the block; a private run needs a host gap that no string contains closed. chk12.py expands instances to real strings and checks
+containment in H, substring-freeness and the overlap of every merge against the engine: no mismatch on the eight instances tried (two of them private-cut ones from nf13), lower-order terms allowed for.
+1. nf12, 25 hosts x 4 settings x 100 s, 181 million evaluations with an open cycle: supremum of (SHARP) exactly 0, best ratio exactly 2.4 (AABAB; the published 12/5 block: from saved seeds in three settings, without seeds in one). Every open-class instance with score 0 that was dumped uses a common run only:
+ a tight instance plus one global light cycle, which is harmless. So "supremum 0 reached inside the open class" (also in the fourth attempt, nf11) does NOT say that open cycles can be tight per block.
+2. nf13, private light cycles forced to be cut, 27 hosts x 4 settings x 60 s: 362 million evaluations with a private light cycle cut, 39 million with one in the open class. On every host the best (SHARP) score per block is at most -(one token), most often exactly minus the weight of one run
+ (-1 token on 24 hosts, -2 on AABPP and A2BPP, -3 on A2P3P3, whose runs have weight 3). Best ratio 1.83, open 1.67. Observation, not proved: a private light cycle seems to cost the block at least its run length, since OPT must contain the run while W gains nothing.
+ Weak point: the best instances found do not contain the mirror-split gadget working inside tightly hosted loops; they are a tight part and an unconnected light part. At most 11 strings per block, 4-block slopes. Cycles with w comparable to o are only covered through ordinary gap words.
