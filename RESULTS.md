@@ -286,3 +286,6 @@ Hub-sharing attack: the same-order form of (JM) is FALSE (ABBDB blocks, confirme
 Proved bounds unaffected. hit.py gap bug fixed; 12/5 and 19/8 hits now reproduce on expanded strings. Host sweep finished: 953 of 953, nothing above 12/5.
 
 Lean: machine-checked end to end with no outside assumption (`SCS.FH.greedy_five_halves`): greedy <= 5/2 for every execution without open cycles; the published cycle-cover inequality is proved too (`cover_ineq`).
+
+Third attempt on the open class (PROOF_52.md, last section): new target (SHARP), each cycle that is not B costs 2w + min(charge, w). It implies 5/2 with no exception; attack on hub-sharing blocks: supremum 0, at most -0.40 with open cycles.
+A credit version of the potential proves it when all cuts of a cycle are made at once (one extra lap of D), and leaves one sub-case when a cycle is cut exactly twice (hand argument, not complete).

@@ -128,3 +128,28 @@ MGREEDY cover for greedy's own edge order is B or has charge at most its closing
 `greedy_end_to_end` part 2 is the unconditional bound. Any one cut edge of a non-B cycle may be subtracted. The word argument in step (b) is the Monge inequality.
 The proof of the inequality follows the published idea (as read from a summary), with changes to avoid libraries: minimal windows under a base-(|H|+1) key instead of Lyndon words, connectivity by one induction
 on the key instead of deleting edges in order, and distinct primitive cycle words from minimality of the cover. Not formalized: everything after "What is left".
+
+## The open class, third attempt: credits (2026-12-02; not closed)
+**Target.** (SHARP) 2|G| <= OPT + sum_B (2 w_c + o_c) + sum_{other} (2 w_c + min(charge_c, w_c)), cover taken for greedy's own edge order.
+It implies 5/2 for every execution: the right side is at most OPT + 2W + sum_B o_c + W_A, and sum_B o_c <= OPT + W_B, so it is at most 2 OPT + 3W. Unlike (JM) it is not refuted for the coupled cover.
+Attack on hub-sharing blocks (nf10.cpp, core2.h): 12 hosts in open-class mode and 8 in plain mode, 70-80 s each, 4.7 million evaluations with an open cycle: supremum exactly 0 over everything, at most -0.40 in the open class.
+Same limits as before (<= 11 strings per block, 4-block slopes).
+
+**Credits.** Let the arrangement be a set of links between nodes, each node with at most one in-link and one out-link; *cycles of links are allowed*, self-links are not. A link X -> Y has a credit
+0 <= c <= ov(X,Y). Psi = 2||N|| - sum of credits. Start: an optimal path. End: no links, Psi = 2|g|. Let v be the current overlap; credits between different nodes are <= v.
+ - Merge X -> Y: links X -> q, p -> Y (credits c1, c2) become p -> q with credit max(0, c1 + c2 - v) (Monge). Change <= -v, unless a self-link is dropped; then <= 0. So most merges release slack v.
+ - Entry: change <= 2 w_D - (v - o).
+ - Split of f (overlap o <= v) in Q = Q1|Q2 by X -> Q2: X -> z becomes Q1 -> z with credit max(0, c + o - v). Change <= o - v <= 0, unless (alpha) z = Q, so Q1 would link to itself, or (beta) Q's out-link goes to X.
+So splits cost something only when a self-link appears. (a), (b), (d) were re-derived by hand in this form; the Lean proof uses paths, not credits.
+
+**One extra lap pays for all cuts made at once.** Suppose X_1..X_m take all arcs of D at the same moment, at overlap exactly the cut overlaps. The arcs' ends y_i have the phase of X_{i+1}'s old end, so linking y_i to
+X_{i+1}'s old successor loses nothing, but may leave several components. Every component has a link whose overlap is a factor of D^inf. Adding one lap of D (forward distances w in total) makes the graph connected and Eulerian, so the
+pieces can be joined in one path with total credit loss at most w. Total for D: w (strings) + w (lengths in the arrangement) + w (lap) = 3w, for any m. This needs all these links to have comparable overlap lengths.
+
+**Exactly two cuts.** Let the entry be X0 -> b_1 and the split X -> b_2, o = o(f_2), y_2 the outer end of Q after entry.
+ - If y_2 is still the outer end at the split, re-linking through D costs at most w in every case, alpha, beta or both: Q1 and X Q2 have ends of phases u_2 and u_1, and the two forward distances add up to w.
+ - If y_2 has merged by a merge that dropped a self-link, Q has no in-link and no out-link left on those sides, so alpha and beta cost nothing until a later end-merge, which releases slack.
+ - If y_2 has merged without a drop, that merge released slack >= v >= o, which pays alpha alone or beta alone.
+ - NOT COVERED: alpha and beta together after such a merge (cost up to o beyond the slack). There the link p -> q' made by that merge has a factor of D^inf as overlap, and re-linking Q1 into it would cost at most w, but only if the overlap lengths are comparable;
+   credits can have shrunk by then. Also not written out: the mirror-image entry and split, and the moves (c) and (e).
+So this is a plan for m = 2, not a proof.
