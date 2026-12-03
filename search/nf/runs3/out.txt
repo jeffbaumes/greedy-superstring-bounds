@@ -1,0 +1,46 @@
+2.33333 AB2BB2 runs=135 hits=57 ev/s=195226 tb=1 top: 2333x57 2167x26 2083x1 2000x28
+2.00000 AxBBx runs=237 hits=233 ev/s=304701 tb=1 top: 2000x233 1667x4
+2.00000 AAxBy runs=233 hits=233 ev/s=301039 tb=0 top: 2000x233
+2.00000 BAACB runs=214 hits=212 ev/s=260689 tb=1 top: 2000x212 1800x2
+2.00000 AABx runs=256 hits=256 ev/s=331937 tb=0 top: 2000x256
+2.00000 BAxBx runs=223 hits=200 ev/s=262364 tb=0 top: 2000x200 1967x1 1667x22
+2.00000 BAABu runs=233 hits=218 ev/s=290195 tb=1 top: 2000x218 1750x15
+1.75000 BBBBu runs=210 hits=129 ev/s=303624 tb=1 top: 1750x129 1500x80 1250x1
+2.00000 BBAuB runs=93 hits=5 ev/s=141341 tb=19 top: 2000x5 1750x14 1700x1 1500x73
+2.00000 BABu runs=110 hits=98 ev/s=174122 tb=0 top: 2000x98 1667x12
+2.00000 A2B2x runs=186 hits=186 ev/s=205905 tb=1 top: 2000x186
+2.00000 B2xB2y runs=121 hits=118 ev/s=124504 tb=0 top: 2000x118 1750x3
+1.87500 BAxBB runs=55 hits=1 ev/s=86337 tb=16 top: 1875x1 1750x54
+1.66667 ABxAu runs=76 hits=76 ev/s=97287 tb=0 top: 1667x76
+2.00000 ABABu runs=58 hits=18 ev/s=75634 tb=4 top: 2000x18 1750x37 1500x3
+1.50000 ABB2 runs=95 hits=94 ev/s=137195 tb=5 top: 1500x94 1250x1
+1.71429 AB2A2B2 runs=61 hits=60 ev/s=75902 tb=6 top: 1714x60 1286x1
+2.40000 A2BAB runs=46 hits=45 ev/s=57946 tb=3 top: 2400x45 1200x1
+2.00000 ABABB runs=49 hits=3 ev/s=60527 tb=11 top: 2000x3 1800x2 1733x1 1600x41
+2.00000 B2B2D2D2 runs=37 hits=27 ev/s=42734 tb=1 top: 2000x27 1988x1 1750x3 1500x6
+2.00000 B2xB2x runs=47 hits=47 ev/s=48886 tb=3 top: 2000x47
+2.00000 AAuAv runs=49 hits=2 ev/s=62864 tb=71 top: 2000x2 1667x47
+1.14286 BB2B2B2 runs=54 hits=45 ev/s=56747 tb=1 top: 1143x45 1000x8 857x1
+2.00000 A2B2C2D2 runs=79 hits=6 ev/s=71809 tb=20 top: 2000x6 1750x72 1500x1
+1.75000 BBuBB runs=78 hits=42 ev/s=97315 tb=2 top: 1750x42 1500x36
+1.60000 BA2B2 runs=109 hits=104 ev/s=148015 tb=4 top: 1600x104 1400x5
+2.00000 BAAxB runs=64 hits=64 ev/s=88020 tb=0 top: 2000x64
+2.16000 ABBBC runs=89 hits=1 ev/s=106495 tb=107 top: 2160x1 2000x5 1800x78 1600x5
+1.60000 AABB2 runs=55 hits=54 ev/s=80634 tb=4 top: 1600x54 1400x1
+2.00000 ABABx runs=49 hits=5 ev/s=65693 tb=42 top: 2000x5 1750x40 1500x4
+2.00000 BxAxB runs=77 hits=77 ev/s=115987 tb=8 top: 2000x77
+1.80000 BADCB runs=96 hits=2 ev/s=124407 tb=32 top: 1800x2 1600x93 1400x1
+1.50000 BA2BB2 runs=128 hits=118 ev/s=175686 tb=0 top: 1500x118 1333x10
+1.66667 AAuBv runs=104 hits=104 ev/s=143328 tb=2 top: 1667x104
+2.00000 A2B2A2x runs=54 hits=54 ev/s=97772 tb=1 top: 2000x54
+2.00000 AAABC runs=72 hits=72 ev/s=95919 tb=0 top: 2000x72
+2.00000 BADAB runs=69 hits=3 ev/s=99855 tb=24 top: 2000x3 1800x13 1600x52 1000x1
+2.00000 B2D2B2D2 runs=70 hits=69 ev/s=80730 tb=6 top: 2000x69 1750x1
+2.00000 AAxBx runs=92 hits=92 ev/s=116680 tb=0 top: 2000x92
+1.66667 B2ABB2 runs=82 hits=82 ev/s=117649 tb=1 top: 1667x82
+1.75000 ABBuB runs=61 hits=61 ev/s=93039 tb=2 top: 1750x61
+2.00000 AABxB runs=101 hits=90 ev/s=124643 tb=5 top: 2000x90 1750x11
+2.00000 ABDAC runs=129 hits=128 ev/s=165169 tb=8 top: 2000x128 1800x1
+2.00000 BABBD runs=140 hits=1 ev/s=164457 tb=106 top: 2000x1 1800x3 1600x135 1400x1
+2.00000 BAAB2 runs=156 hits=154 ev/s=261317 tb=7 top: 2000x154 1800x2
+2.00000 ABBu runs=303 hits=5 ev/s=368949 tb=20 top: 2000x5 1667x298

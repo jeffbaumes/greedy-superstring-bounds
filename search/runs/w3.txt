@@ -1,0 +1,42 @@
+k=32 m=4 score=1.99265
+   [0<--1 l=0 p=32 b=17] Babcdefdefdgdabcdefdefdahijkfdah
+   [1<-0 l=20 p=30 b=18] Babcdefdefdabcdefdefdahijkfdah
+   [2<-1 l=13 p=27 b=15] Babcdefdefdabcdefdahijkfdah
+   [3<-1 l=19 p=20 b=17] Babcdefdefdahijkfdah
+   [4<-3 l=11 p=27 b=1] Babcdefdefdahijkfdahijkfdah
+k=32 m=4 score=2.02290
+   [0<--1 l=0 p=32 b=1] Babcdeeafeeabdeeafeeeabdeeafeeea
+   [1<-0 l=23 p=28 b=25] Babcdeeabdeeafeeeabdeeafeeea
+   [2<-1 l=13 p=18 b=2] Babcdeeabdeeafeeea
+   [3<-0 l=28 p=31 b=0] Babdeeafeeabdeeafeeeabdeeafeeea
+   [4<-3 l=21 p=22 b=5] Babdeeafeeeabdeeafeeea
+k=32 m=4 score=2.02521
+   [0<--1 l=0 p=32 b=30] Baaaaabacaaacaaaaabacaaaaaaaaaaa
+   [1<-0 l=13 p=24 b=2] Baaaaabacaaacaaaaaaaaaaa
+   [2<-0 l=19 p=20 b=3] Baaaaabacaaaaaaaaaaa
+   [3<-1 l=9 p=22 b=3] Baaaaabacaaacaaaaaaaaa
+   [4<-2 l=11 p=21 b=4] Baaaaabacaaaaaaaaaaaa
+k=32 m=4 score=2.06107
+   [0<--1 l=0 p=32 b=0] Babcddddddeddddddeddddddfddddddg
+   [1<-0 l=7 p=30 b=0] Babcddddddeddddddedddddddddddg
+   [2<-0 l=7 p=25 b=5] Babcddddddeddddddeddddddg
+   [3<-0 l=14 p=26 b=4] Babcddddddedddddddfddddddg
+   [4<-2 l=14 p=18 b=8] Babcddddddeddddddg
+k=32 m=4 score=2.06202
+   [0<--1 l=0 p=32 b=1] Baabacabaadaadaadaabaadaadaadaab
+   [1<-0 l=26 p=28 b=1] Baabaadaadaadaabaadaadaadaab
+   [2<-0 l=28 p=30 b=3] Baacabaadaadaadaabaadaadaadaab
+   [3<-1 l=15 p=16 b=8] Baabaadaadaadaab
+   [4<-0 l=12 p=23 b=7] Baabacabaadaadaadaadaab
+k=32 m=4 score=2.06612
+   [0<--1 l=0 p=32 b=7] Babbbbbbbbbbabbbbbbbbbcdbbbbbbbc
+   [1<-0 l=20 p=21 b=9] Babbbbbbbbbcdbbbbbbbc
+   [2<-0 l=8 p=23 b=7] Babbbbbbbbbbabbbbbbbbbc
+   [3<-2 l=20 p=22 b=7] Babbbbbbbbbabbbbbbbbbc
+   [4<-3 l=10 p=23 b=7] Babbbbbbbbbabbbbbbbbbbc
+k=32 m=4 score=2.06767
+   [0<--1 l=0 p=32 b=0] Babcabdebabcabdebabcabdfabcabdgh
+   [1<-0 l=8 p=25 b=5] Babcabdebabcabdebabcabdgh
+   [2<-0 l=12 p=29 b=1] Babcabdebabcabdebabdfabcabdgh
+   [3<-0 l=14 p=30 b=0] Babcabdebabcabdebcabdfabcabdgh
+   [4<-1 l=16 p=17 b=9] Babcabdebabcabdgh

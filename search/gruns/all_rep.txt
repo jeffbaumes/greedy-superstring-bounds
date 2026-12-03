@@ -1,0 +1,411 @@
+2.00000 B D W=2 O=4 hceil=2.5000 runs=85 hits=85
+2.33334 D AD W=3 O=6 hceil=2.5000 runs=66 hits=66
+2.00000 w:1,3,1,2 AB D W=6 O=11 hceil=2.4167 runs=64 hits=64
+2.00000 w:1,4,1,1 AB B W=9 O=17 hceil=2.4444 runs=65 hits=65
+FAIL w:3,2,1,1 AB B hceil=2.7143
+2.35714 w:4,5,1,1 AB B W=14 O=26 hceil=2.4286 runs=56 hits=56
+2.25000 B D AB W=4 O=8 hceil=2.5000 runs=37 hits=37
+2.20000 w:1,1,1,2 AB B D W=5 O=10 hceil=2.5000 runs=38 hits=38
+2.00000 w:1,2,1,1 AB B D W=6 O=10 hceil=2.4167 runs=36 hits=36
+2.00000 w:1,2,1,3 AB B D W=8 O=14 hceil=2.4375 runs=33 hits=33
+2.00000 w:1,3,1,2 AB B D W=9 O=17 hceil=2.4444 runs=34 hits=34
+FAIL w:2,1,1,2 AB B D hceil=2.9167
+2.71429 w:2,2,1,1 AB B D W=7 O=17 hceil=2.5714 runs=43 hits=1
+2.33333 w:2,3,1,1 AB B D W=9 O=16 hceil=2.4444 runs=37 hits=29
+2.27273 w:2,3,1,3 AB B D W=11 O=20 hceil=2.4091 runs=35 hits=25
+SKIP w:3,2,1,1 AB B D hceil=2.3750
+2.27273 w:3,2,1,3 AD B D W=11 O=22 hceil=2.5000 runs=34 hits=34
+2.16667 w:1,1,1,2 AB AD B W=6 O=11 hceil=2.4167 runs=31 hits=31
+2.14286 w:1,3,1,1 AB AD D W=7 O=13 hceil=2.4286 runs=32 hits=31
+SKIP w:1,3,2,1 AB B BC hceil=2.3958
+SKIP w:2,3,1,1 AB B BC hceil=2.3750
+2.21429 w:3,3,2,1 AB B BC W=14 O=26 hceil=2.4286 runs=31 hits=31
+SKIP B AB ABF hceil=2.3750
+2.16667 B BC BBC W=6 O=12 hceil=2.5000 runs=29 hits=29
+2.00000 B BF BFF W=6 O=11 hceil=2.4583 runs=28 hits=9
+2.16667 D DF DDF W=6 O=11 hceil=2.4167 runs=29 hits=16
+2.18750 w:2,3,1,1 AB ABB B W=16 O=30 hceil=2.4375 runs=26 hits=7
+2.14286 w:3,2,1,1 AB ABB B W=14 O=25 hceil=2.5714 runs=34 hits=2
+SKIP w:3,4,1,1 AAB AB B hceil=2.3571
+SKIP w:4,3,1,1 AAB AB B hceil=2.3333
+SKIP w:5,3,1,1 AAB AB B hceil=2.2708
+SKIP B AB AAAB hceil=2.2857
+SKIP B BC BCCC hceil=2.2857
+2.28572 D AD ADDD W=7 O=13 hceil=2.4286 runs=25 hits=24
+2.12500 B BBC BBBC W=8 O=15 hceil=2.4375 runs=22 hits=22
+SKIP D AAD AAAD hceil=2.3125
+SKIP w:4,5,1,1 AAAB AAB B hceil=2.2857
+SKIP AB AAB AAAB hceil=2.3889
+SKIP w:3,4,1,1 AAAB AAB AB hceil=2.3667
+2.20000 AB AAB AABAB W=10 O=19 hceil=2.4500 runs=17 hits=15
+SKIP w:3,5,1,1 AAB AABAB AB hceil=2.3684
+SKIP AAB AAAB AAAAB hceil=2.3750
+2.00000 B D BD DF W=6 O=12 hceil=2.5000 runs=21 hits=21
+2.14286 B D AB ABB W=7 O=14 hceil=2.5000 runs=19 hits=19
+2.14286 B D AB BBD W=7 O=13 hceil=2.4286 runs=21 hits=21
+2.14286 B D BD ABD W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D BD BFD W=7 O=12 hceil=2.4286 runs=20 hits=18
+2.00000 B D BF BBD W=7 O=13 hceil=2.4286 runs=20 hits=20
+2.00000 B D BF BFD W=7 O=13 hceil=2.4286 runs=19 hits=4
+2.00000 B D DF BBD W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D DF BFD W=7 O=12 hceil=2.4286 runs=19 hits=11
+SKIP B AB AD AAB hceil=2.3750
+SKIP B AB BD ABB hceil=2.3750
+2.00000 B BD BF BBD W=8 O=15 hceil=2.4375 runs=18 hits=12
+2.00000 B BD DF DFF W=8 O=14 hceil=2.4063 runs=18 hits=15
+SKIP B D AB AAAB hceil=2.3125
+SKIP D BD DF BDD hceil=2.3750
+1.88889 B BF BBF BFF W=9 O=17 hceil=2.4722 runs=15 hits=15
+2.11111 D AD AAD ADD W=9 O=17 hceil=2.4444 runs=17 hits=17
+SKIP B AB ABB AAAB hceil=2.4000
+2.20000 B BD BBD BBBD W=10 O=19 hceil=2.4500 runs=16 hits=2
+2.00000 B BF BFF BBBF W=10 O=18 hceil=2.4250 runs=15 hits=1
+SKIP D AD AAD AADD hceil=2.4000
+2.10000 D AD ADD ADDD W=10 O=20 hceil=2.5000 runs=14 hits=13
+SKIP B AAB ABB AABB hceil=2.3636
+2.09091 B AB AAB AABAB W=11 O=20 hceil=2.4091 runs=13 hits=10
+SKIP B AB ABB AAAAB hceil=2.3182
+2.27273 B AB ABB ABBBB W=11 O=21 hceil=2.4545 runs=14 hits=13
+2.18182 D AD AAAD ADDD W=11 O=20 hceil=2.4091 runs=13 hits=11
+SKIP B AB AAB AAAAAB hceil=2.2500
+SKIP AB AAB ABB AABAB hceil=2.3846
+SKIP B AB AAAB AAABAB hceil=2.3077
+SKIP AB AAB AAAB AAAAB hceil=2.3929
+2.42857 B AB ABBBB ABBBBB W=14 O=26 hceil=2.4286 runs=10 hits=2
+2.22222 B D AB AD ABB W=9 O=18 hceil=2.5000 runs=13 hits=12
+SKIP B D AB BD ABD hceil=2.3889
+SKIP B D AB AAB AAD hceil=2.3500
+SKIP B D AB AAB ADD hceil=2.4000
+2.20000 B D AB ABB ABD W=10 O=19 hceil=2.4500 runs=12 hits=11
+SKIP B D AB ABB BDD hceil=2.4000
+2.10000 B D BD ABB BDD W=10 O=19 hceil=2.4500 runs=12 hits=12
+2.18182 B AB AD AAB AAD W=11 O=20 hceil=2.4091 runs=9 hits=9
+SKIP B AB AD AAB ADD hceil=2.3636
+2.18182 B AB AD AAD ADD W=11 O=20 hceil=2.4091 runs=7 hits=6
+SKIP B AB BD AAB ABB hceil=2.3636
+SKIP B AB BD AAB BDD hceil=2.3636
+SKIP B AB BD ABB BDD hceil=2.3636
+SKIP B AD BD AAD ABD hceil=2.3636
+SKIP B AD BD AAD BDD hceil=2.3182
+SKIP B AD BD ADD BDD hceil=2.3636
+SKIP B AB AAB ABB ADB hceil=2.3750
+2.04546 B D AB AD BD ABD W=11 O=20 hceil=2.4091 runs=6 hits=1
+SKIP B D AB AD AAB ABD hceil=2.3750
+2.08334 B D AB AD AAB BDD W=12 O=22 hceil=2.4167 runs=5 hits=1
+2.08333 B D AB AD ABB BBD W=12 O=22 hceil=2.4167 runs=5 hits=1
+SKIP B D AB BD AAB AAD hceil=2.3750
+2.08334 B D AB BD AAB ADD W=12 O=22 hceil=2.4167 runs=6 hits=4
+SKIP B D AB BD AAD ABD hceil=2.3750
+2.16667 B D AB BD ABB ABD W=12 O=22 hceil=2.4167 runs=5 hits=1
+2.08334 B D AB BD ABB BDD W=12 O=23 hceil=2.4583 runs=5 hits=4
+2.00000 B W=1 O=2 hceil=2.5000 runs=203 hits=203
+2.33334 B AB W=3 O=6 hceil=2.5000 runs=67 hits=67
+2.00000 w:1,2,1,3 AB D W=6 O=11 hceil=2.4167 runs=62 hits=62
+2.00000 w:1,3,1,2 AD B W=6 O=11 hceil=2.4167 runs=63 hits=63
+2.00000 w:1,5,1,1 AB B W=11 O=21 hceil=2.4545 runs=63 hits=63
+2.36364 w:3,4,1,1 AB B W=11 O=20 hceil=2.4545 runs=63 hits=61
+2.27273 w:5,3,1,1 AB B W=11 O=18 hceil=2.4545 runs=77 hits=1
+2.25000 B D BD W=4 O=8 hceil=2.5000 runs=41 hits=27
+2.00000 w:1,1,1,2 AD B D W=6 O=10 hceil=2.4167 runs=35 hits=33
+2.20000 w:1,2,1,1 AD B D W=5 O=10 hceil=2.5000 runs=38 hits=38
+2.00000 w:1,2,1,3 AD B D W=9 O=17 hceil=2.4444 runs=35 hits=35
+2.00000 w:1,3,1,2 AD B D W=8 O=14 hceil=2.5625 runs=36 hits=26
+2.28572 w:2,1,1,2 AD B D W=7 O=14 hceil=2.7143 runs=43 hits=13
+FAIL w:2,2,1,1 AD B D hceil=2.9167
+FAIL w:2,3,1,1 AD B D hceil=2.5000
+2.27273 w:2,3,1,3 AD B D W=11 O=20 hceil=2.4091 runs=35 hits=29
+SKIP w:3,2,1,2 AB B D hceil=2.3889
+2.30000 w:3,3,1,1 AB B D W=10 O=20 hceil=2.5000 runs=37 hits=37
+2.14286 w:1,1,1,3 AB AD B W=7 O=13 hceil=2.4286 runs=32 hits=32
+2.01515 w:1,3,1,1 AB B BC W=11 O=20 hceil=2.4091 runs=32 hits=1
+2.23077 w:1,3,3,1 AB B BC W=13 O=25 hceil=2.4615 runs=32 hits=32
+2.18182 w:2,3,1,2 AB AD D W=11 O=20 hceil=2.4091 runs=29 hits=29
+2.16667 B AB AAB W=6 O=11 hceil=2.4167 runs=30 hits=30
+SKIP B AB ACB hceil=2.3333
+2.16667 B BC BCC W=6 O=11 hceil=2.4167 runs=29 hits=29
+2.16667 B DF DFF W=6 O=11 hceil=2.4583 runs=29 hits=13
+2.21429 w:1,3,3,1 AAB B BC W=14 O=26 hceil=2.4286 runs=28 hits=28
+SKIP w:2,3,3,1 AB ABC B hceil=2.3125
+2.21429 w:3,3,1,1 AB B BCC W=14 O=26 hceil=2.4286 runs=29 hits=29
+2.18182 w:3,4,1,1 AB ABB B W=22 O=42 hceil=2.4545 runs=26 hits=25
+2.15000 w:4,3,1,1 AB ABB B W=20 O=37 hceil=2.5500 runs=29 hits=7
+2.13636 w:5,3,1,1 AB ABB B W=22 O=38 hceil=2.4545 runs=31 hits=7
+SKIP B AB ABAC hceil=2.2857
+SKIP B BF BBBF hceil=2.3929
+SKIP w:4,5,1,1 AAAB AB B hceil=2.2581
+2.00000 B BBF BBBF W=8 O=14 hceil=2.4063 runs=22 hits=2
+2.12500 D ADD ADDD W=8 O=15 hceil=2.4375 runs=23 hits=23
+SKIP w:4,5,1,1 ABB ABBB B hceil=2.3158
+SKIP AD AAD AAAD hceil=2.3889
+SKIP w:4,3,1,1 AAAB AAB AB hceil=2.3485
+2.12500 w:2,3,1,1 AAB AABAB AB W=24 O=44 hceil=2.4167 runs=13 hits=13
+SKIP w:4,3,1,1 AAB AABAB AB hceil=2.3611
+2.33334 B D AB AD W=6 O=12 hceil=2.5000 runs=21 hits=21
+2.00000 B D BF DF W=6 O=12 hceil=2.5000 runs=20 hits=14
+2.14286 B D AB ABD W=7 O=13 hceil=2.4286 runs=20 hits=18
+2.14286 B D AB BDD W=7 O=13 hceil=2.4286 runs=20 hits=20
+2.14286 B D BD BBD W=7 O=14 hceil=2.5000 runs=20 hits=2
+2.00000 B D BD BFF W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D BF BBF W=7 O=13 hceil=2.4643 runs=19 hits=5
+2.00000 B D BF BFF W=7 O=13 hceil=2.4643 runs=20 hits=7
+2.00000 B D DF BBF W=7 O=13 hceil=2.4286 runs=21 hits=16
+2.00000 B D DF BFF W=7 O=13 hceil=2.4286 runs=20 hits=14
+2.25000 B AB AD AAD W=8 O=15 hceil=2.4375 runs=18 hits=18
+2.12500 B AB BD BBD W=8 O=15 hceil=2.4375 runs=18 hits=12
+2.00000 B BD BF BBF W=8 O=14 hceil=2.4063 runs=17 hits=1
+1.87500 B BF DF BBF W=8 O=14 hceil=2.4063 runs=17 hits=16
+2.25000 B D AB ABBB W=8 O=15 hceil=2.4375 runs=17 hits=16
+2.00000 D BD DF DDF W=8 O=14 hceil=2.4063 runs=18 hits=11
+SKIP B D AAB AAAB hceil=2.3333
+SKIP B AB AAB AAAB hceil=2.4000
+SKIP B AB ABB AABB hceil=2.4000
+2.10000 B BF BBF BBBF W=10 O=19 hceil=2.4500 runs=15 hits=1
+SKIP B BF BFF BBFF hceil=2.4000
+2.20000 D AD AAD ADDD W=10 O=19 hceil=2.4500 runs=15 hits=15
+SKIP AB AD AAB AAAB hceil=2.3636
+2.18182 B AAB ABB ABBB W=11 O=20 hceil=2.4091 runs=11 hits=6
+2.09091 B AB AAB AABBB W=11 O=20 hceil=2.4091 runs=7 hits=7
+SKIP B AB ABB AAABB hceil=2.3636
+SKIP D AAD ADD AAAD hceil=2.3636
+SKIP AB AAB ABB AAAB hceil=2.3750
+2.33334 B AB ABB ABBBBB W=12 O=22 hceil=2.4167 runs=6 hits=2
+2.38462 AB AAB ABB ABABB W=13 O=24 hceil=2.4231 runs=6 hits=1
+SKIP B AB ABBB ABABBB hceil=2.3846
+2.21429 AB AAB AAAB AABAB W=14 O=26 hceil=2.4286 runs=6 hits=6
+2.28572 B ABB ABBB ABBBBB W=14 O=26 hceil=2.4286 runs=6 hits=5
+SKIP B D AB AD ABD hceil=2.3889
+SKIP B D AB BD ADB hceil=2.3889
+2.10000 B D AB AAB ABB W=10 O=19 hceil=2.4500 runs=7 hits=7
+SKIP B D AB AAB BBD hceil=2.4000
+2.20000 B D AB ABB ADB W=10 O=19 hceil=2.4500 runs=7 hits=4
+SKIP B D BD AAB BBD hceil=2.3500
+2.00000 D W=1 O=2 hceil=2.5000 runs=198 hits=198
+2.33334 B BC W=3 O=6 hceil=2.5000 runs=69 hits=69
+2.00000 w:1,2,1,3 AD B W=6 O=11 hceil=2.4167 runs=63 hits=63
+2.00000 w:1,3,1,3 AB D W=7 O=13 hceil=2.4286 runs=67 hits=67
+SKIP w:2,3,1,1 AB B hceil=2.3750
+SKIP w:3,5,1,1 AB B hceil=2.3462
+2.30769 w:5,4,1,1 AB B W=13 O=24 hceil=2.4231 runs=58 hits=58
+2.00000 B D BF W=4 O=8 hceil=2.5000 runs=37 hits=37
+2.16667 w:1,1,1,3 AB B D W=6 O=12 hceil=2.5000 runs=39 hits=39
+2.00000 w:1,2,1,2 AB B D W=7 O=12 hceil=2.4286 runs=34 hits=34
+2.00000 w:1,3,1,1 AB B D W=8 O=15 hceil=2.4375 runs=38 hits=38
+2.00000 w:1,3,1,3 AB B D W=10 O=19 hceil=2.4500 runs=37 hits=37
+2.14286 w:2,1,1,3 AB B D W=7 O=12 hceil=2.8571 runs=42 hits=2
+2.22222 w:2,2,1,3 AB B D W=9 O=18 hceil=2.5556 runs=39 hits=7
+SKIP w:2,3,1,2 AB B D hceil=2.4000
+SKIP w:3,1,1,2 AD B D hceil=2.3750
+SKIP w:3,2,1,2 AD B D hceil=2.3889
+2.27273 w:3,3,1,2 AB B D W=11 O=22 hceil=2.5000 runs=34 hits=34
+2.16667 w:1,2,1,1 AB AD D W=6 O=11 hceil=2.4167 runs=32 hits=32
+2.00000 w:1,3,1,3 AB AD B W=11 O=20 hceil=2.4091 runs=31 hits=31
+2.22222 w:2,2,1,1 AB B BC W=9 O=17 hceil=2.4444 runs=31 hits=31
+2.21429 w:2,3,3,1 AB B BC W=14 O=26 hceil=2.4286 runs=32 hits=32
+2.16667 B AB ABB W=6 O=12 hceil=2.5000 runs=28 hits=28
+SKIP B AB AFB hceil=2.3750
+2.16667 B BD BBD W=6 O=11 hceil=2.4167 runs=29 hits=21
+2.16667 D AD AAD W=6 O=11 hceil=2.4167 runs=28 hits=28
+2.22222 w:1,5,1,1 AAB AB B W=18 O=33 hceil=2.4167 runs=27 hits=13
+SKIP w:2,3,3,1 AB ACB B hceil=2.3125
+SKIP w:3,3,2,1 ABC B BC hceil=2.3125
+SKIP w:3,5,1,1 AAB AB B hceil=2.3125
+SKIP w:4,5,1,1 AAB AB B hceil=2.3704
+SKIP w:5,4,1,1 AAB AB B hceil=2.3519
+2.28572 B AB ABBB W=7 O=13 hceil=2.4286 runs=25 hits=24
+SKIP B BF BFFF hceil=2.3929
+SKIP B AAB AAAB hceil=2.3125
+SKIP B BCC BCCC hceil=2.3125
+SKIP w:3,4,1,1 AAAB AAB B hceil=2.2778
+SKIP w:5,4,1,1 AAAB AAB B hceil=2.2568
+SKIP BC BCC BCCC hceil=2.3889
+SKIP w:4,5,1,1 AAAB AAB AB hceil=2.3718
+SKIP w:3,2,1,1 AAB AABAB AB hceil=2.3846
+SKIP w:4,5,1,1 AAB AABAB AB hceil=2.3636
+2.16667 B D AB BD W=6 O=12 hceil=2.5000 runs=21 hits=21
+2.14286 B D AB AAB W=7 O=13 hceil=2.4286 runs=17 hits=17
+2.14286 B D AB ADB W=7 O=13 hceil=2.4286 runs=19 hits=18
+SKIP B D BD AAB hceil=2.3571
+2.00000 B D BD BBF W=7 O=13 hceil=2.4286 runs=20 hits=15
+2.00000 B D BD DDF W=7 O=13 hceil=2.4286 runs=20 hits=20
+2.00000 B D BF BDD W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D BF DDF W=7 O=13 hceil=2.4286 runs=19 hits=13
+2.00000 B D DF BDD W=7 O=13 hceil=2.4286 runs=20 hits=19
+2.00000 B D DF DDF W=7 O=13 hceil=2.5000 runs=20 hits=19
+2.12500 B AB AD ABB W=8 O=15 hceil=2.4375 runs=18 hits=17
+SKIP B AD BD AAD hceil=2.3750
+2.00000 B BD BF BFF W=8 O=14 hceil=2.4063 runs=17 hits=1
+SKIP B BF DF BFF hceil=2.3750
+2.25000 B D BD BBBD W=8 O=15 hceil=2.4375 runs=16 hits=9
+2.00000 D BF DF DDF W=8 O=15 hceil=2.4375 runs=18 hits=17
+2.11111 B D ABB ABBB W=9 O=17 hceil=2.4444 runs=16 hits=16
+SKIP B AB AAB AABB hceil=2.4000
+2.10000 B AB ABB ABBB W=10 O=20 hceil=2.5000 runs=14 hits=14
+2.00000 B BF BBF BBFF W=10 O=18 hceil=2.4250 runs=14 hits=14
+2.10000 B BF BFF BFFF W=10 O=19 hceil=2.4750 runs=15 hits=8
+SKIP D AD ADD AAAD hceil=2.4000
+SKIP AB BD AAB AAAB hceil=2.3182
+2.18182 B AB AAAB ABBB W=11 O=20 hceil=2.4091 runs=13 hits=13
+SKIP B AB AAB ABABB hceil=2.3182
+SKIP B AB ABB AABAB hceil=2.3182
+SKIP D AAD ADD AADD hceil=2.3636
+SKIP B AAB AAAB AABB hceil=2.2917
+2.41667 B AB ABBB ABBBB W=12 O=23 hceil=2.4583 runs=11 hits=1
+SKIP B AAB AAAB AAAAB hceil=2.3462
+2.46154 B AB ABBB ABBBBB W=13 O=24 hceil=2.4231 runs=10 hits=1
+SKIP B AAB AAAB AAAAAB hceil=2.2857
+2.12500 B D AB AD BD W=8 O=15 hceil=2.4375 runs=14 hits=10
+2.11111 B D AB BD AAB W=9 O=17 hceil=2.4444 runs=12 hits=12
+2.11111 B D AB BD BBD W=9 O=17 hceil=2.4444 runs=13 hits=11
+SKIP B D AB AAB ABD hceil=2.4000
+SKIP B D AB AAB BDD hceil=2.4000
+2.20000 B D AB ABB ADD W=10 O=19 hceil=2.4500 runs=12 hits=10
+SKIP B D BD AAB BDD hceil=2.4000
+2.20000 B D BD ABD BDD W=10 O=19 hceil=2.4500 runs=13 hits=7
+SKIP B AB AD AAB ABD hceil=2.3636
+SKIP B AB AD AAD ABD hceil=2.3636
+2.18182 B AB AD ABB ADB W=11 O=20 hceil=2.4091 runs=11 hits=9
+SKIP B AB BD AAB ADB hceil=2.3636
+2.18182 B AB BD ABB ADB W=11 O=20 hceil=2.4091 runs=12 hits=3
+2.18182 B AB BD ADB BBD W=11 O=20 hceil=2.4091 runs=11 hits=6
+SKIP B AD BD AAD ADD hceil=2.3636
+2.18182 B AD BD ADB BBD W=11 O=20 hceil=2.4091 runs=10 hits=2
+SKIP B AB AAB AAD ABB hceil=2.3750
+2.09091 B D AB AD BD AAB W=11 O=21 hceil=2.4545 runs=5 hits=3
+2.16667 B D AB AD AAB AAD W=12 O=22 hceil=2.4167 runs=5 hits=4
+2.16667 B D AB AD AAB ADD W=12 O=23 hceil=2.4583 runs=5 hits=3
+2.00000 B D AB AD ABB ADB W=12 O=22 hceil=2.4167 runs=5 hits=5
+2.08334 B D AB AD ABD BBD W=12 O=22 hceil=2.4167 runs=5 hits=3
+2.08334 B D AB BD AAB ABD W=12 O=22 hceil=2.4167 runs=5 hits=2
+2.08334 B D AB BD AAB BDD W=12 O=23 hceil=2.4583 runs=5 hits=5
+SKIP B D AB BD AAD BBD hceil=2.3958
+2.00000 w:1,5,1,1 AB W=6 O=11 hceil=2.4167 runs=125 hits=125
+2.00000 B BF W=3 O=6 hceil=2.5000 runs=68 hits=68
+2.00000 w:1,3,1,1 AB B W=7 O=13 hceil=2.4286 runs=65 hits=65
+2.00000 w:1,3,1,3 AD B W=7 O=13 hceil=2.4286 runs=65 hits=65
+2.00000 w:2,5,1,1 AB B W=12 O=22 hceil=2.4167 runs=63 hits=63
+FAIL w:4,3,1,1 AB B hceil=2.6000
+2.00000 w:1,5,1,1 AAB B W=12 O=22 hceil=2.4167 runs=50 hits=50
+2.25000 B D DF W=4 O=8 hceil=2.5000 runs=41 hits=2
+2.01042 w:1,1,1,3 AD B D W=8 O=15 hceil=2.4375 runs=37 hits=2
+2.00000 w:1,2,1,2 AD B D W=7 O=12 hceil=2.5714 runs=34 hits=34
+2.16667 w:1,3,1,1 AD B D W=6 O=10 hceil=2.5000 runs=42 hits=26
+2.00000 w:1,3,1,3 AD B D W=10 O=19 hceil=2.4500 runs=37 hits=37
+SKIP w:2,1,1,3 AD B D hceil=2.3889
+2.30000 w:2,2,1,3 AD B D W=10 O=18 hceil=2.4500 runs=34 hits=32
+CRASH hceil w:2,3,1,2 AD B D
+2.30000 w:3,1,1,3 AD B D W=10 O=20 hceil=2.5000 runs=37 hits=37
+SKIP w:3,2,1,3 AB B D hceil=2.4000
+SKIP w:3,3,1,2 AD B D hceil=2.4000
+2.22222 w:1,2,2,1 AB B BC W=9 O=17 hceil=2.4444 runs=31 hits=31
+2.00000 w:1,3,1,3 AB AD D W=11 O=20 hceil=2.4091 runs=33 hits=33
+2.18182 w:2,2,1,3 AB AD B W=11 O=20 hceil=2.4091 runs=30 hits=30
+2.23077 w:3,3,1,1 AB B BC W=13 O=25 hceil=2.4615 runs=32 hits=32
+SKIP B AB ABC hceil=2.3333
+2.33333 B AD AAD W=6 O=11 hceil=2.4167 runs=28 hits=2
+2.00000 B BF BBF W=6 O=11 hceil=2.4583 runs=29 hits=8
+2.16667 D AD ADD W=6 O=12 hceil=2.5000 runs=29 hits=29
+SKIP w:2,3,1,1 AAB AB B hceil=2.3333
+SKIP w:3,2,1,1 AAB AB B hceil=2.3000
+SKIP w:3,3,2,1 ACB B BC hceil=2.3125
+2.07692 w:3,5,1,1 AB ABB B W=26 O=48 hceil=2.4231 runs=27 hits=2
+2.00000 w:4,5,1,1 AB ABB B W=28 O=52 hceil=2.4286 runs=27 hits=27
+FAIL w:5,4,1,1 AB ABB B hceil=2.5000
+2.28572 B BC BBBC W=7 O=13 hceil=2.4286 runs=25 hits=25
+SKIP D AD AAAD hceil=2.2857
+2.12500 B ABB ABBB W=8 O=15 hceil=2.4375 runs=22 hits=22
+2.00000 B BFF BFFF W=8 O=14 hceil=2.4063 runs=22 hits=8
+SKIP w:4,3,1,1 ABB ABBB B hceil=2.3269
+SKIP w:5,4,1,1 ABB ABBB B hceil=2.3088
+SKIP w:2,3,1,1 AAAB AAB AB hceil=2.3571
+SKIP w:5,4,1,1 AAAB AAB AB hceil=2.3571
+SKIP w:3,4,1,1 AAB AABAB AB hceil=2.3824
+SKIP AB AAAB AAAAB hceil=2.3182
+2.00000 B D BD BF W=6 O=12 hceil=2.5000 runs=21 hits=21
+SKIP B D AB AAD hceil=2.3571
+2.28572 B D AB ADD W=7 O=13 hceil=2.4286 runs=21 hits=20
+2.14286 B D BD ABB W=7 O=13 hceil=2.4286 runs=21 hits=21
+2.00000 B D BD BDF W=7 O=12 hceil=2.4286 runs=21 hits=16
+2.00000 B D BD DFF W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D BF BDF W=7 O=13 hceil=2.4286 runs=20 hits=16
+2.00000 B D BF DFF W=7 O=13 hceil=2.4286 runs=20 hits=18
+2.00000 B D DF BDF W=7 O=13 hceil=2.4286 runs=19 hits=15
+2.14286 B D DF DFF W=7 O=14 hceil=2.5000 runs=19 hits=1
+SKIP B AB BD AAB hceil=2.3750
+2.12500 B AD BD BBD W=8 O=15 hceil=2.4375 runs=18 hits=18
+SKIP B BD DF BBD hceil=2.3750
+2.00000 B BF DF DFF W=8 O=15 hceil=2.4375 runs=18 hits=5
+2.00000 D BD BF BDD W=8 O=15 hceil=2.4375 runs=18 hits=17
+2.11111 B AB AAB ABB W=9 O=17 hceil=2.4444 runs=16 hits=16
+2.11111 B D BBD BBBD W=9 O=17 hceil=2.4444 runs=16 hits=2
+2.20000 B AB AAB ABBB W=10 O=19 hceil=2.4500 runs=15 hits=15
+SKIP B AD AAD AAAD hceil=2.4000
+2.10000 B BF BBF BFFF W=10 O=18 hceil=2.4250 runs=14 hits=1
+SKIP D AD AAD AAAD hceil=2.4000
+SKIP D AD ADD AADD hceil=2.4000
+SKIP B AAB ABB AAAB hceil=2.3636
+SKIP B AB AAB AAAAB hceil=2.3182
+2.27273 B AB AAB ABBBB W=11 O=20 hceil=2.4091 runs=13 hits=13
+2.09091 B AB ABB ABABB W=11 O=21 hceil=2.4545 runs=14 hits=6
+2.18182 D AAD ADD ADDD W=11 O=20 hceil=2.4091 runs=14 hits=4
+SKIP B AB AAAB AAAAB hceil=2.3333
+SKIP B ABB AABB ABBB hceil=2.3333
+SKIP B AB AAAB AAAAAB hceil=2.2692
+2.15385 B ABB ABBB ABBBB W=13 O=25 hceil=2.4615 runs=12 hits=9
+SKIP B AB AAAAB AAAAAB hceil=2.2857
+2.22223 B D AB AD AAB W=9 O=17 hceil=2.4444 runs=13 hits=12
+2.11111 B D AB BD ABB W=9 O=17 hceil=2.4444 runs=13 hits=13
+2.11111 B D AB BD BDD W=9 O=18 hceil=2.5000 runs=10 hits=10
+SKIP B D AB AAB ADB hceil=2.4000
+SKIP B D AB AAD ABB hceil=2.4000
+SKIP B D AB ABB BBD hceil=2.4000
+SKIP B D BD ABB BBD hceil=2.4000
+2.00000 B D BD BBD BDD W=10 O=19 hceil=2.4500 runs=7 hits=6
+SKIP B AB AD AAB ADB hceil=2.3636
+SKIP B AB AD AAD ADB hceil=2.3636
+2.09091 B AB AD ABB ADD W=11 O=20 hceil=2.4091 runs=6 hits=6
+2.18182 B AB BD AAB BBD W=11 O=20 hceil=2.4091 runs=6 hits=3
+2.09091 B AB BD ABB BBD W=11 O=21 hceil=2.4545 runs=6 hits=6
+2.09091 B AB BD BBD BDD W=11 O=20 hceil=2.4091 runs=6 hits=4
+2.09091 B AD BD AAD BBD W=11 O=20 hceil=2.4091 runs=6 hits=6
+SKIP B AD BD ADD BBD hceil=2.3636
+SKIP B AB AAB ABB ABD hceil=2.3750
+2.04546 B D AB AD BD ABB W=11 O=21 hceil=2.4545 runs=5 hits=1
+2.18182 B AB AD AAD ABB W=11 O=21 hceil=2.4545 runs=10 hits=9
+2.18182 B AB BD ABD BBD W=11 O=20 hceil=2.4091 runs=10 hits=7
+SKIP B AB AAB ABB BBD hceil=2.3750
+2.08334 B D AB AD AAB BBD W=12 O=22 hceil=2.4167 runs=7 hits=7
+2.08334 B D AB AD ABD BDD W=12 O=22 hceil=2.4167 runs=7 hits=6
+SKIP B D AB BD AAD ABB hceil=2.3750
+2.08333 B D AB BD ABB ADD W=12 O=21 hceil=2.4167 runs=8 hits=3
+2.08333 B D AB BD ABD BDD W=12 O=22 hceil=2.4167 runs=7 hits=4
+2.16667 B D AB BD ADD BBD W=12 O=22 hceil=2.4167 runs=8 hits=2
+2.22222 w:2,3,1,2 AD B D W=9 O=18 hceil=2.5000 runs=32 hits=32
+2.18182 B AB AD ABB ABD W=11 O=20 hceil=2.4091 runs=10 hits=6
+SKIP B AD BD AAD ADB hceil=2.3636
+2.18182 B D AB AD BD BBD W=11 O=21 hceil=2.4545 runs=8 hits=1
+2.08334 B D AB AD ABB ABD W=12 O=22 hceil=2.4167 runs=7 hits=1
+2.08333 B D AB BD AAB ABB W=12 O=22 hceil=2.4167 runs=7 hits=3
+SKIP B D AB BD AAD ADB hceil=2.3750
+2.08334 B D AB BD ABB BBD W=12 O=23 hceil=2.4583 runs=8 hits=7
+2.08333 B D AB BD ADB ADD W=12 O=22 hceil=2.4167 runs=8 hits=5
+2.08334 B D AB BD ADD BDD W=12 O=22 hceil=2.4167 runs=9 hits=5
+2.20000 B D BD ABD BBD W=10 O=19 hceil=2.4500 runs=11 hits=2
+SKIP B AB BD AAB ABD hceil=2.3636
+2.18182 B AD BD ABD BBD W=11 O=20 hceil=2.4091 runs=10 hits=2
+2.16667 B D AB AD AAB ABB W=12 O=23 hceil=2.4583 runs=7 hits=3
+2.16667 B D AB AD ABB ADD W=12 O=24 hceil=2.5000 runs=7 hits=6
+2.08334 B D AB BD AAB ADB W=12 O=21 hceil=2.4167 runs=7 hits=4
+2.08334 B D AB BD AAD BDD W=12 O=22 hceil=2.4167 runs=7 hits=1
+2.08334 B D AB BD ABD ADD W=12 O=22 hceil=2.4167 runs=8 hits=6
+2.08334 B D AB BD ADB BBD W=12 O=22 hceil=2.4167 runs=12 hits=2
+2.08334 B D AB BD BBD BDD W=12 O=23 hceil=2.4583 runs=12 hits=2
+2.09091 B AB AD AAB ABB W=11 O=20 hceil=2.4091 runs=10 hits=6
+2.18182 B AB BD ABB ABD W=11 O=20 hceil=2.4091 runs=10 hits=3
+2.09091 B AD BD BBD BDD W=11 O=20 hceil=2.4091 runs=10 hits=9
+SKIP B D AB AD AAB ADB hceil=2.3750
+2.08334 B D AB AD ABB BDD W=12 O=22 hceil=2.4167 runs=7 hits=2
+2.08334 B D AB BD AAB BBD W=12 O=22 hceil=2.4167 runs=8 hits=7
+2.08333 B D AB BD ABB ADB W=12 O=22 hceil=2.4167 runs=7 hits=1
+2.08334 B D AB BD ABD BBD W=12 O=22 hceil=2.4167 runs=8 hits=1
+2.00000 B D AB BD ADB BDD W=12 O=22 hceil=2.4167 runs=8 hits=7
+2.28572 w:2,2,1,1 AB B D W=7 O=14 hceil=2.5000 runs=57 hits=57

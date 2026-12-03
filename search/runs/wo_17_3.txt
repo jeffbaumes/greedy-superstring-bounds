@@ -1,0 +1,20 @@
+k=18 m=3 score=2.00000
+   [0<--1 l=0 p=18 b=14] Babcdcdebcdcdcdebc
+   [1<-0 l=7 p=10 b=0] Babcdcdebc
+   [2<-0 l=10 p=12 b=0] Babcdcdcdebc
+   [3<-0 l=13 p=17 b=15] Babccdebcdcdcdebc
+k=18 m=3 score=2.07018
+   [0<--1 l=0 p=18 b=16] Babacdeacdeadeacde
+   [1<-0 l=15 p=16 b=0] Bacdeacdeadeacde
+   [2<-1 l=11 p=12 b=2] Bacdeadeacde
+   [3<-0 l=6 p=11 b=1] Babacdeacde
+k=18 m=3 score=2.10714
+   [0<--1 l=0 p=18 b=1] Babacacacabacacabd
+   [1<-0 l=9 p=10 b=5] Babacacabd
+   [2<-0 l=0 p=17 b=1] Babacacacabacacab
+   [3<-2 l=6 p=11 b=4] Babacacacab
+k=18 m=3 score=2.14000
+   [0<--1 l=0 p=18 b=0] Baaabaaabaaabaaaab
+   [1<-0 l=9 p=10 b=5] Baaabaaaab
+   [2<-0 l=4 p=13 b=3] Baaabaaabaaab
+   [3<-2 l=8 p=9 b=5] Baaabaaab

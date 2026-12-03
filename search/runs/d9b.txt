@@ -1,0 +1,3 @@
+k=9 m=1 n=16 gain=0 Ov=1.00 score=1.93750 hub=abdceccb cyc: abdceccbB@dceccbBa Babdccb@bdccbBab
+k=9 m=1 n=14 gain=2 Ov=1.00 score=2.07143 hub=caaacaac cyc: caaacaacB@Bcaaacaa Bcaac@acBcaacB
+done k=9 evals=5944278

@@ -1,0 +1,10 @@
+k=11 m=1 n=18 gain=2 Ov=3.00 score=1.94444 hub=addaaddccd cyc: addaaddccdB@dccdBaddaa Baddccd@ddccdBaddc
+k=11 m=1 n=18 gain=2 Ov=1.00 score=2.05556 hub=addaaddccd cyc: addaaddccdB@Baddaaddcc Baddccd@cdBaddccdB
+k=11 m=2 n=28 gain=2 Ov=3.00 score=1.96429 hub=cdcbbdbbbc cyc: cdcbbdbbbcB@dcbbdbbbcB Bcdcbbbc@BcdcbbbcBc Bcdcbbdbc@cdcbbdbcBc
+k=11 m=2 n=27 gain=3 Ov=3.00 score=2.00000 hub=dbbddbbbdb cyc: dbbddbbbdbB@bbddbbbdbB Bdbbddbbb@BdbbddbbbB Bdbbbdb@bBdbbbdbBd
+k=11 m=2 n=27 gain=3 Ov=2.00 score=2.03704 hub=dbbddbbbdb cyc: dbbddbbbdbB@Bdbbddbbbd Bdbbddbbb@BdbbddbbbB Bdbbbdb@dbBdbbbdbB
+k=11 m=1 n=17 gain=3 Ov=2.00 score=2.05882 hub=abccdcbccd cyc: abccdcbccdB@bccdcbccdB Babccd@BabccdBabc
+k=11 m=2 n=26 gain=4 Ov=3.00 score=2.03846 hub=aaccbaaccc cyc: aaccbaacccB@Baaccbaacc Baaccbaac@BaaccbaacB Baaccc@cccBaacccB
+k=11 m=2 n=25 gain=5 Ov=4.00 score=2.04000 hub=dcadcdcdca cyc: dcadcdcdcaB@Bdcadcdcdc Bdcdcdca@caBdcdcdca Bdcdca@dcaBdcdcaB
+k=11 m=2 n=25 gain=5 Ov=3.00 score=2.08000 hub=badbabadbb cyc: badbabadbbB@dbabadbbBb Bbabadbb@BbabadbbBb Bbadbb@BbadbbBbad
+done k=11 evals=4560870

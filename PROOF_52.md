@@ -1,0 +1,130 @@
+# Greedy <= 5/2 outside one class of runs (partial result)
+
+The theorem below is machine-checked in Lean for actual greedy executions (lean/Superstring/FiveHalves, `greedy_five_halves`), including the cited inequality (O). Everything after "What is left" is by hand. S is substring-free. ov(a,b) is the longest proper overlap (a = b allowed); for
+nodes (merged strings) ov(X,Y) = ov(last(X), first(Y)). A path's length is the sum of its node lengths minus the overlaps of consecutive nodes. Used:
+- (T) ov(p,q) >= ov(p,s) + ov(s,q) - |s|.
+- (Mo) if ov(a,b) >= ov(a,d) and ov(a,b) >= ov(c,b), then ov(a,d) + ov(c,b) <= ov(a,b) + ov(c,d).
+- MGREEDY gives a minimum-weight cycle cover, so W <= OPT.
+- (O) total closing overlap <= OPT + W for MGREEDY cycles (TR26-157 / 2609.01365, cited, not rechecked; corollary only).
+
+## Set-up
+Fix a greedy run G. Order all ordered pairs, self-pairs included, by overlap, largest first; inside a tie put the edges G takes first, in the order it
+takes them. Scanning with "take if both ends are free and no cycle closes" reproduces G. Scanning without the cycle condition gives an
+MGREEDY run M. "Earlier/later" means this order. For a cycle D of M:
+- w_D is its weight, o_D the overlap of its last edge, R_D = D \ G (the *cut* edges), m_D = |R_D| >= 1.
+- B is the set of D with m_D = 1 whose cut edge is the last edge of D ("closing").
+- charge_D = sum over R_D of o(f), minus max over R_D of o(f). So charge = 0 if m = 1; for m = 2 it is the smaller cut overlap.
+E2 = G \ M. S_B is the set of strings on cycles of B. OPT(empty) = 0.
+
+## Theorem
+2|G| <= OPT(S_B) + 2W + sum_{B} o_D + sum_D charge_D.
+
+**Corollary.** If charge_D <= max(o_D, w_D) for every D, then |G| <= (5/2) OPT. This covers: all cycles cut once; cycles cut twice whose last edge
+is one of the cut ones; cycles cut twice whose smaller cut overlap is <= w_D.
+*Proof.* Let U = {D : m_D >= 2, w_D > o_D} and C the other D with m_D >= 2. Then charge <= w_D on U and <= o_D on C. Apply (O) to the strings on B and C (M
+restricted to them is an MGREEDY run): 2|G| <= OPT + 2W + (OPT + W_{B+C}) + W_U <= 2 OPT + 3W <= 5 OPT.
+
+## Structure
+A *node* is a path of strings; its links are edges of G and *virtual* links, i.e. cut edges not yet split. N is the set of nodes. Start:
+N holds, for each D in B, the path D minus its cut edge. Any other D *enters* at its first incident E2 edge. Process E2 in order.
+
+**(1)** If m_D >= 2 and f in R_D is rejected before any E2 edge touches D, contradiction: both ends of f are free when scanned, so f would close a real
+path inside D, which needs all other edges of D. If m_D = 1 and this happens, then all other edges of D are earlier, so D is in B.
+Hence for D not in B the entering edge e_D is earlier than every edge of R_D.
+**(2)** Let e = (y -> b) be in E2. M rejected e, so the M-edge out of y or the M-edge into b is earlier than e; both are cut edges (y and b are used by e in G).
+**(3)** e_D joins D to a string of a cycle already in N, at an outer end (an end of a node). By (2) and (1) the M-edge on the other side is earlier than e_D.
+Apply (1) to its cycle D': D' is in B or was touched before. (D' = D is impossible, by (1).) For the outer end see (4),(5).
+**(4)** A virtual link f that is unsplit when e is processed is later than e. Otherwise f was rejected earlier. If an end had been used by an E2 edge, f was split
+then. So a real path b..y closed it, through E2 edges; all its cycles had entered, so a node would contain that path and the link y -> b: a
+cycle, but nodes are paths.
+**(5)** Each e in E2 has at least one end that is outer (or is at the cut of an entering cycle's partner). By (2) one side has its cut edge f' earlier than e; by (4) f' is not an unsplit link, and its
+cycle has entered or is in B by (1). So that end is outer.
+**(6)** When e is processed, distinct nodes X, q of N have ov(X,q) <= ov(e): outer ends are free, and real paths lie inside nodes. Also o(f) <= ov(e) for each
+unsplit link f, by (4). Below v = ov(e).
+
+## Potential Psi = ||N|| + OPT(N)
+(OPT(N) is the shortest path length over all orders of N. Missing neighbours count as overlap 0.)
+
+**Start.** Psi <= OPT(S_B) + sum_B (2 w_D + o_D): in an optimal path on S_B delete by (T) all strings except the first string b_D of each node, replace b_D by the closed walk
+b_D ... b_D (cost w_D), delete the last copy by (T).
+
+**(a) Merge of two nodes X -> Y: no increase.** ||N|| drops by v. With X -> q and p -> Y in an optimal path (q = Y: nothing changes):
+ X before Y: excise q..p, join X -> Y, put the segment at the end; change <= ov(X,q) + ov(p,Y) - v <= v.
+ Y before X: cut Y..X at any edge g, join X -> Y, put the piece at the end, link p -> q; by (Mo) the change is <= ov(g) <= v.
+
+**(b) Entry X -> b_D (or mirror): increase <= 2 w_D + o - v**, where o = o(f), f = (y_D -> b_D) is the cut edge there and v >= o. All other cut edges of D become virtual links. The inserted path T
+has length w_D + o, so ||N|| rises by w_D + o - v. With X -> q before, the length rises by w_D + o - v + ov(X,q) - ov(y_D,q), and
+ov(X,q) - ov(y_D,q) <= v - o. Put k = ov(X,q) <= v. If k <= v - o this is clear. Otherwise q starts with b_D[v-k..v) and y_D ends with b_D[0..o), so b_D[v-k..o) is an
+overlap of y_D with q, of length k - (v-o). So OPT(N) rises by at most w_D.
+
+**(c) e joins the end t of a node Q to its own start s: increase <= o(f)** for any unsplit link f in Q (one exists, as e closes no real cycle). Q = s..y | b..t becomes
+b..t s..y. ||N|| changes by o - v <= 0. Put the new node at the end and link p -> q; by (Mo) ov(p,q) + v >= ov(p,s) + ov(t,q), so OPT(N) rises by <= o.
+
+**(d) e joins the outer end of X to b, where f = (y -> b) is a virtual link of Q = Q1|Q2, Q != X (or mirror): increase <= o(f).** ||N|| changes by o - v.
+ X before Q (X -> z, p -> Q -> q): take X Q2 -> q, and put z..p Q1 at the end. Lost: ov(X,z) + o (p -> Q1 is kept), gained v. Change <= ov(X,z) + o - v <= o.
+ X after Q (X -> z): take p Q1 -> z, and put q..X Q2 at the end. By (Mo) ov(X,z) + o <= v + ov(y,z), so the change is <= ov(Q2,q) <= v.
+   With o - v from ||N||, the total is <= o.
+**(e) as (d) with Q = X:** e joins the end t of Q = Q1|Q2 to b, the start of Q2. Since e closes no real cycle, Q2 has an unsplit link f2; split both. New nodes Q1 and (Q2'' Q2'). ||N|| changes by
+o + o2 - v. Link Q1 -> q, put the other at the end; by (Mo) o + ov(t,q) <= v + ov(y,q), so OPT(N) rises by <= o2. Total <= o + 2 o2 - v <= o + o2, as o2 <= v by (6).
+
+**Count.** Each cut edge of a cycle not in B is either at its entry or is split exactly once later, at cost <= o(f). Entry has v >= every o(f) in R_D by (6). So D costs
+at most 2 w_D + sum_{R_D} o - max_{R_D} o = 2 w_D + charge_D. At the end N is one node of length |G| and Psi = 2|G|. QED
+
+## What is left
+Runs in which some cycle has charge_D > max(o_D, w_D). With m = 2: both cut overlaps exceed the weight and the closing overlap. This class is not empty: D = {abcdab, cdabcd, dabcda} (w = 4,
+cut overlaps 5, 5, last edge 4) with loops xdabcdzxdabcd and abcdacyabcdac. (JM), 2|G| <= 2W + O_M + OPT - 2, is the stronger statement; it is open also when
+o_D < charge_D <= w_D. In step (d) the loss is one full overlap. It cannot simply be replaced by w_D because Q2 may have grown after entry.
+
+## Checks (search/nf/thm3.cpp, thm3b.cpp, thm3c.cpp; small instances, exact OPT, random ties)
+About 155 million runs. The node structure (claims 3-6, one end outer, links later than e, a link available in (c)/(e), final node = G) was simulated in every run, and the theorem evaluated:
+0 violations (best excess -1). (JM) with the coupled O_M: 0 violations. 1.73 million of the runs have m = 2 in the open class (seeded by hand; plain random search never
+reached it); there (JM) has slack >= 16.
+
+## The open class, second attempt (no closure)
+**(O) re-read.** arXiv 2609.01365v2, Theorem 3.1 (read from the HTML through a summary; its cited lemmas not checked) is stated for the greedy cycle cover and the closing edge, as used
+above. Its Rauzy-graph/Lyndon proof gives more: sum over cycles with o_D + 1 >= w_D of (o_D - w_D + 2) <= OPT, so sum max(o_D, w_D) <= OPT + W. This is another way to see the corollary's condition.
+
+**Size of the gap when every m_D <= 2.** Order the strings of D along D^inf: starts and ends both increase and gain w_D per turn, so any two edge overlaps of D differ by less than w_D. Hence
+charge_D < o_D + w_D, and charge_D - max(o_D, w_D) < min(o_D, w_D). So such runs satisfy
+ |G| <= (5/2) OPT + (1/2) sum_{open D} min(o_D, w_D) <= (5/2) OPT + (1/2) W_open.
+This is below 3 OPT unless the open cycles carry all of OPT, but it is not a uniform improvement on 3.
+
+**A false shortcut.** (O') "sum of one arbitrary edge overlap per cycle <= OPT + W" would settle m <= 2. It passed 310 million small evaluations and is FALSE: on gap-word blocks (nf7.cpp, r = 4, leading
+order, not checked on expanded strings) the largest edges sum to 2.67 W per block (ABB), 2.6 W (AABAB), with OPT <= W per block. The closing edges never exceeded 2 W in the same search.
+With two edges per cycle it already fails on {aabaaabaaaba, baaabaaabaaa, abaaabaaabaa, aaaa} (excess 4).
+
+**Split cost <= w_D, partly.** For m = 2, if f_1's end y2 is still outer when D is split, or if y2 -> Y and the split are consecutive, reconnecting through D^inf bounds the total cost by w_D. If other merges happen in between, the junction
+needed may be gone. Scenario not covered: X1 -> b1 and y1 -> Z1 with Z1 ... X1 in this order in the optimal path, and B2 left with free ends; the cost is 2w + g with g up to o. There D also costs w in OPT(S), which
+the bound ignores (it uses OPT(S_B)). A proof must use OPT(S) - OPT(S_B).
+
+**(SHARP)** "replace charge_D by min(charge_D, w_D)" would give 5/2 for all runs. thm4.cpp: 0 violations, 1.35 million runs with w_D < charge_D, best excess -3. The scenario above suggests it may be FALSE with
+OPT(S_B) in place of OPT(S) when the loops are hung on a hub; weak evidence only.
+
+**Warning on all the small tests.** An isolated loop is not shared with anything, so OPT(S_B) is not small and the bounds carry slack of about W_B. The slack of 16 reported for (JM) in the open class is mostly this effect. Small isolated instances cannot test the
+extremal regime; blocks sharing a hub are needed.
+
+**Designs in this class.** By leading-order accounting the two shapes I worked through (two helper arcs; X1 B1 Z1 with B2 free) give at most 5/2, and less once D must be long enough to host its loops (9/4 in the second). Hand estimates, not proofs.
+
+
+## Hub-sharing attack (search/nf/core.h, nf8.cpp, nf8b.cpp, nf9.cpp; independent checkers viol.py, viol2.py, hit2.py, cmp.py)
+**Coupled (JM) is FALSE.** With MGREEDY run in the greedy run's own edge order, 2|G| <= 2W + O_M + OPT fails on hub-sharing blocks: host ABBDB, 8 strings per block, leading order per block G = 9, W = 5,
+O_M = 2 to 2.25, |H| = 5. Confirmed on expanded binary strings by separate code (vv1.db, P = 1000, r = 10, 80 strings): 2G - 2W - O_M - |H| = +1.75 P, with H an actual common superstring. At r = 9, P = 1500: +2.19 P.
+Cause: ties. The coupled MGREEDY joins many blocks through the hub into one long cycle with a small closing overlap. The same instance has an MGREEDY tie-breaking with O_M = 48.7 P (30.9 P suffices), so (JM) with O_M
+maximised over ties survives there. The theorem and its corollary use the coupled run and are unaffected; |G| <= OPT + 1.5 W holds with a margin of 44 P.
+Where the notes above say "(JM) with the coupled O_M: 0 violations", that was small instances only.
+
+**Verifier bug fixed.** hit.py wrote a gap g as g zeros instead of g - 1; this caused the earlier failure to reproduce 12/5 (1.70) and spurious substring hits. Overlaps now agree with the engine on every pair (cmp.py), and
+hit2.py reproduces 2.4 (2.512, 2.429 at P = 1000, 4000) and 2.375 (2.451, 2.406 at P = 800, 2000).
+
+**(JM) with maximised O_M: no violation.** nf9.cpp takes O_M as the better of the coupled run and an own-block-first tie rule (a lower estimate of the maximum, so it over-reports violations).
+28 hosts in open-class mode and 12 in plain mode, 100-110 s each: supremum exactly 0 over everything, reached outside the open class. Inside it (6.9 million evaluations) the best is -0.042 per unit host
+(ABABBB, ABCBAB), and the best ratio is 1.83. In the earlier coupled-objective attack (52 runs, 40 million open-class evaluations) the best open-class ratio was 2.1 (BBBDD), so the open class and large ratios did not occur together.
+Limits: at most 11 strings per block, hosts of 2-7 tokens, 4-block slopes; the search re-finds 7/3 and 9/4 in this time but not 12/5, so it is not exhaustive.
+
+
+## Lean status
+`SCS.FH.greedy_five_halves` (lean/Superstring/FiveHalves, no sorry, standard axioms) proves, for every greedy execution on a substring-free set and every common superstring H: if every cycle of the
+MGREEDY cover for greedy's own edge order is B or has charge at most its closing overlap or its weight, then 2|g| <= 5|H|. The cycle-cover inequality is also proved (`cover_ineq`), so nothing outside is assumed.
+`greedy_end_to_end` part 2 is the unconditional bound. Any one cut edge of a non-B cycle may be subtracted. The word argument in step (b) is the Monge inequality.
+The proof of the inequality follows the published idea (as read from a summary), with changes to avoid libraries: minimal windows under a base-(|H|+1) key instead of Lyndon words, connectivity by one induction
+on the key instead of deleting edges in order, and distinct primitive cycle words from minimality of the cover. Not formalized: everything after "What is left".

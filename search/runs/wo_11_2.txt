@@ -1,0 +1,8 @@
+k=12 m=2 score=2.03704
+   [0<--1 l=0 p=12 b=0] Babcdbcabcdb
+   [1<-0 l=4 p=9 b=1] Babcdbcdb
+   [2<-0 l=5 p=6 b=2] Babcdb
+k=12 m=2 score=2.11538
+   [0<--1 l=0 p=12 b=2] Babacacabaca
+   [1<-0 l=3 p=8 b=2] Babacaca
+   [2<-0 l=5 p=6 b=4] Babaca

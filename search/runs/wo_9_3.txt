@@ -1,0 +1,20 @@
+k=10 m=3 score=1.96970
+   [0<--1 l=0 p=10 b=8] Babcbdcbbe
+   [1<-0 l=4 p=7 b=6] Babcbbe
+   [2<-0 l=6 p=8 b=7] Babdcbbe
+   [3<-1 l=3 p=8 b=7] Babcbbbe
+k=10 m=3 score=2.03448
+   [0<--1 l=0 p=10 b=8] Babaaaaaaa
+   [1<-0 l=7 p=8 b=0] Baaaaaaa
+   [2<-0 l=3 p=6 b=0] Babaaa
+   [3<-1 l=4 p=5 b=3] Baaaa
+k=10 m=3 score=2.06452
+   [0<--1 l=0 p=10 b=7] Babcababca
+   [1<-0 l=4 p=5 b=0] Babca
+   [2<-0 l=8 p=9 b=7] Bbcababca
+   [3<-0 l=6 p=7 b=0] Bababca
+k=10 m=3 score=2.07143
+   [0<--1 l=0 p=10 b=1] Babaaaabaa
+   [1<-0 l=4 p=5 b=3] Babaa
+   [2<-0 l=2 p=7 b=1] Babaaaa
+   [3<-2 l=3 p=6 b=2] Babaaa

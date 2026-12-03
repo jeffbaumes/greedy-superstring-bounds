@@ -1,0 +1,6 @@
+1.3333 G=16 TG=16 OPT=12  G/O=1.333 TG/O=1.333 : cccbbccc bccccb bccca ab
+1.3750 G=11 TG=11 OPT=8  G/O=1.375 TG/O=1.375 : aaab caab aabaaa
+1.4286 G=10 TG=10 OPT=7  G/O=1.429 TG/O=1.429 : abcb bcba bcbcb
+1.5000 G=8 TG=7 OPT=6  G/O=1.333 TG/O=1.167 : bcb cbc ccb ac
+1.5455 G=17 TG=17 OPT=11  G/O=1.545 TG/O=1.545 : ccbccb bccbb bccbc abc bbc ca
+1.5556 G=14 TG=14 OPT=9  G/O=1.556 TG/O=1.556 : bcbb bcbc cbcb abc bbc ca

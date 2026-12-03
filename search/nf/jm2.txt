@@ -1,0 +1,4 @@
+JMexcess -0.2000 G=12 OPT=10 W=4 Wc=4 Oc=8 nc=2 O_M=8 : bba abb bbbbbbbb
+JMexcess -0.1538 G=15 OPT=13 W=4 Wc=4 Oc=11 nc=2 O_M=11 : bbabba bbbbbbbb abbab
+JMexcess -0.1250 G=17 OPT=16 W=3 Wc=3 Oc=14 nc=2 O_M=14 : bbbbbbbb abababab babababa
+evals 2428434 maxJ -0.1250 max(I) excess 0.00

@@ -1,0 +1,10 @@
+2.20000 B D BD ABD BBD W=10 O=19 hceil=2.4500 runs=11 hits=2
+SKIP B AB BD AAB ABD hceil=2.3636
+2.18182 B AD BD ABD BBD W=11 O=20 hceil=2.4091 runs=10 hits=2
+2.16667 B D AB AD AAB ABB W=12 O=23 hceil=2.4583 runs=7 hits=3
+2.16667 B D AB AD ABB ADD W=12 O=24 hceil=2.5000 runs=7 hits=6
+2.08334 B D AB BD AAB ADB W=12 O=21 hceil=2.4167 runs=7 hits=4
+2.08334 B D AB BD AAD BDD W=12 O=22 hceil=2.4167 runs=7 hits=1
+2.08334 B D AB BD ABD ADD W=12 O=22 hceil=2.4167 runs=8 hits=6
+2.08334 B D AB BD ADB BBD W=12 O=22 hceil=2.4167 runs=12 hits=2
+2.08334 B D AB BD BBD BDD W=12 O=23 hceil=2.4583 runs=12 hits=2

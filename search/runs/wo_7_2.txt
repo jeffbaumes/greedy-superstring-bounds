@@ -1,0 +1,8 @@
+k=8 m=2 score=2.00000
+   [0<--1 l=0 p=8 b=6] Babcdabc
+   [1<-0 l=3 p=4 b=0] Babc
+   [2<-0 l=5 p=7 b=6] Bacdabc
+k=8 m=2 score=2.05556
+   [0<--1 l=0 p=8 b=0] Babacaba
+   [1<-0 l=3 p=4 b=2] Baba
+   [2<-0 l=1 p=6 b=0] Babaca

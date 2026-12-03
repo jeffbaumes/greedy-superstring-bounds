@@ -1,0 +1,15 @@
+k=8 m=2 n=18 gain=3 Ov=4.00 score=1.94444 hub=abababa cyc: abababaB@bababaB Baba@BabaBab BaBaba@BabaBaB
+k=8 m=1 n=12 gain=2 Ov=1.00 score=2.08333 hub=abababa cyc: abababaB@bababaB Baba@BabaBab
+k=8 m=4 n=28 gain=7 Ov=8.00 score=1.96429 hub=aaacaaa cyc: aaacaaaB@aacaaaB Bacaaa@BacaaaB Baaaa@aaaaBaa Bacaa@BacaaBa Baaa@aaBaaaB
+k=8 m=3 n=24 gain=4 Ov=5.00 score=1.95833 hub=aaacaaa cyc: aaacaaaB@aaBaaac Baaa@aaBaaaB Bacaaa@BacaaaB Baaaca@caBaaac
+k=8 m=4 n=31 gain=4 Ov=5.00 score=1.96774 hub=aaacaaa cyc: aaacaaaB@aacaaaB Baaaaa@aaaaaBa Baaaca@aaacaBa Baaca@BaacaBa Bacaaa@BacaaaB
+k=8 m=2 n=19 gain=2 Ov=3.00 score=1.94737 hub=ccbbbbb cyc: ccbbbbbB@cbbbbbB Bccbb@BccbbBc Bcccbb@cccbbBc
+k=8 m=3 n=25 gain=3 Ov=4.00 score=1.96000 hub=aacccac cyc: aacccacB@acccacB Baaccc@acccBaa Baacac@acacBaa Baacc@accBaac
+k=8 m=3 n=25 gain=3 Ov=3.75 score=1.97000 hub=aacccac cyc: aacccacB@Baaccca Baaccc@BaacccB Baacac@cBaacac Baacc@cBaaccB
+k=8 m=2 n=19 gain=2 Ov=2.75 score=1.96053 hub=caaacaa cyc: caaacaaB@aaacaaB Bcacaa@cacaaBc Bcaaa@BcaaaBc
+k=8 m=2 n=17 gain=4 Ov=4.00 score=2.00000 hub=caaacaa cyc: caaacaaB@Bcaaaca Bcaa@aBcaaBc Bcaaa@aBcaaaB
+k=8 m=2 n=18 gain=3 Ov=1.75 score=2.06944 hub=cbcacbc cyc: cbcacbcB@bcacbcB Bcacbc@BcacbcB Bcbc@BcbcBcb
+k=8 m=3 n=23 gain=5 Ov=4.75 score=2.01087 hub=bbbbbab cyc: bbbbbabB@Bbbbbba Bbbbbb@BbbbbbB Bbbab@abBbbab Bbbb@bBbbbBb
+k=8 m=4 n=29 gain=6 Ov=6.00 score=2.00000 hub=acaaaca cyc: acaaacaB@caaacaB Baaaca@BaaacaB Baaca@aBaacaB Baca@BacaBac Bacaaa@aaBacaa
+k=8 m=3 n=23 gain=5 Ov=3.75 score=2.05435 hub=acaaaca cyc: acaaacaB@caaacaB Baaaca@BaaacaB Baaca@aBaacaB Baca@BacaBac
+done k=8 evals=3961734

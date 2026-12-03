@@ -1,0 +1,16 @@
+k=13 m=2 score=2.03333
+   [0<--1 l=0 p=13 b=11] Babcdbedbcdbc
+   [1<-0 l=6 p=10 b=9] Babcdbcdbc
+   [2<-1 l=5 p=7 b=0] Babcdbc
+k=13 m=2 score=2.06667
+   [0<--1 l=0 p=13 b=0] Babcdbeabcdbc
+   [1<-0 l=2 p=10 b=0] Babcdbeabc
+   [2<-0 l=6 p=7 b=3] Babcdbc
+k=13 m=2 score=2.07143
+   [0<--1 l=0 p=13 b=10] Babccccabccca
+   [1<-0 l=4 p=8 b=5] Babcccca
+   [2<-0 l=6 p=7 b=0] Babccca
+k=13 m=2 score=2.10345
+   [0<--1 l=0 p=13 b=2] Babcdadabcdab
+   [1<-0 l=6 p=7 b=4] Babcdab
+   [2<-0 l=3 p=9 b=2] Babcdadab

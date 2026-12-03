@@ -1,0 +1,4 @@
+1.4167 G=17 TG=17 OPT=12  G/O=1.417 TG/O=1.417 : aaabbb abbbabb abbbaa bbabbba
+1.4286 G=20 TG=20 OPT=14  G/O=1.429 TG/O=1.429 : baabbaa bbaaa aaabba abbaabb abaaa
+1.5000 G=12 TG=12 OPT=8  G/O=1.500 TG/O=1.500 : aaaa abb baaa aaab aba
+1.5714 G=11 TG=11 OPT=7  G/O=1.571 TG/O=1.571 : abbbb bbbbb bbbba

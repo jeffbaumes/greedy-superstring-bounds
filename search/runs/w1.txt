@@ -1,0 +1,16 @@
+k=24 m=2 score=2.08000
+   [0<--1 l=0 p=24 b=22] Babacacacacacabacacacaca
+   [1<-0 l=9 p=14 b=3] Babacacacacaca
+   [2<-0 l=11 p=12 b=3] Babacacacaca
+k=24 m=2 score=2.13462
+   [0<--1 l=0 p=24 b=17] Babcdabceabcdabcdabceabc
+   [1<-0 l=15 p=16 b=1] Babcdabcdabceabc
+   [2<-0 l=11 p=12 b=1] Babcdabceabc
+k=24 m=2 score=2.15686
+   [0<--1 l=0 p=24 b=7] Babcadcadcadcabcadcadcad
+   [1<-0 l=11 p=12 b=10] Babcadcadcad
+   [2<-0 l=9 p=15 b=7] Babcadcadcadcad
+k=24 m=2 score=2.18000
+   [0<--1 l=0 p=24 b=8] Babacacacacacabacacacaca
+   [1<-0 l=9 p=14 b=8] Babacacacacaca
+   [2<-0 l=11 p=12 b=10] Babacacacaca

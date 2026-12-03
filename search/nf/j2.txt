@@ -1,0 +1,9 @@
+J*excess 0.0667 G=18 OPT=15 W=11 Wc=2 Oc=7 nc=2 events=4 : bbbb bab baaa aaabaab aaaaa
+J*excess 0.0909 G=13 OPT=11 W=10 Wc=1 Oc=3 nc=1 events=2 : bbbaaa aaaa aaabba abbb
+J*excess 0.1176 G=21 OPT=17 W=17 Wc=2 Oc=4 nc=1 events=2 : aaaab ababbba abaabab ababab bbabb
+J*excess 0.2000 G=13 OPT=10 W=9 Wc=1 Oc=4 nc=1 events=2 : abbaaaa aaaaa aaaaba
+J*excess 0.2500 G=12 OPT=8 W=8 Wc=2 Oc=4 nc=1 events=2 : ababab aabab ababb
+J*excess 0.2727 G=16 OPT=11 W=10 Wc=2 Oc=6 nc=2 events=4 : bbbba bbbbb babbbb aab bbbaa aaa
+J*excess 0.3333 G=18 OPT=12 W=11 Wc=2 Oc=7 nc=2 events=4 : aaaa aaabbbb aba bbbbb bbbba baaa
+J*excess 0.4000 G=16 OPT=10 W=10 Wc=2 Oc=6 nc=1 events=2 : bababaa bbababa babababa
+evals 2511554 maxJ 0.4000 max(I) excess 0.00

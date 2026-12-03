@@ -1,0 +1,5 @@
+AAABBAB best=1.71429 at 3.0s runs=34 hits=34
+score=1.71429 T=7 m=2 host=AAABBAB al=(1,14,0)(1,10,-1)
+   [1,6,0 | AAABBAB | 1,99,0] s=0 n=7
+   [0,0,0 | BBABA'A'A' | 1,12,0] s=3 n=7
+   merges: 0.1>0.0:5.0000 1.1>1.0:5.0000 2.1>2.0:5.0000

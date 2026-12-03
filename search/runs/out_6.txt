@@ -1,0 +1,6 @@
+k=6 m=1 n=9 gain=1 Ov=1.00 score=2.00000 hub=bbbbb cyc: bbbbbB@Bbbbb Bbb@bBbbB
+k=6 m=2 n=13 gain=2 Ov=3.00 score=1.92308 hub=cbccb cyc: cbccbB@bBcbc Bccb@BccbB Bcb@bBcbB
+k=6 m=2 n=13 gain=2 Ov=2.75 score=1.94231 hub=cbccb cyc: cbccbB@Bcbcc Bccb@bBccb Bcb@bBcbB
+k=6 m=3 n=17 gain=3 Ov=4.00 score=1.94118 hub=bbbab cyc: bbbabB@Bbbba Bbab@BbabB Bbbb@BbbbB Bbb@BbbBb
+k=6 m=3 n=17 gain=3 Ov=3.75 score=1.95588 hub=bbbab cyc: bbbabB@Bbbba Bbab@bBbab Bbbb@BbbbB Bbb@bBbbB
+done k=6 evals=4600454

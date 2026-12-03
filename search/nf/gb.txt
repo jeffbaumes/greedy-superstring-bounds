@@ -1,0 +1,3 @@
+1.3750 G=10 TG=9 OPT=8  G/O=1.250 TG/O=1.125 : cabb bbca cbb ac
+1.4286 G=18 TG=16 OPT=14  G/O=1.286 TG/O=1.143 : aabbbaa bbaabbb aabbbcbb caa
+1.5000 G=13 TG=11 OPT=10  G/O=1.300 TG/O=1.100 : acba bbacb babb acbba

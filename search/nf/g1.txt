@@ -1,0 +1,4 @@
+1.1538 G=15 TG=13 OPT=13  G/O=1.154 TG/O=1.000 : aba baacbcb cbaccba
+1.1765 G=20 TG=17 OPT=17  G/O=1.176 TG/O=1.000 : bccabcca bccbbb ccaacabcc
+1.1818 G=13 TG=11 OPT=11  G/O=1.182 TG/O=1.000 : cbc cbbcccbb bbcb
+1.2000 G=12 TG=10 OPT=10  G/O=1.200 TG/O=1.000 : abc bbab abbcabb

@@ -1,0 +1,5 @@
+name = "superstring"
+defaultTargets = ["Superstring"]
+
+[[lean_lib]]
+name = "Superstring"

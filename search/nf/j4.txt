@@ -1,0 +1,4 @@
+J*excess 0.0000 G=7 OPT=6 W=5 Wc=1 Oc=2 nc=1 events=2 : ba acc aaa
+J*excess 1.0000 G=13 OPT=11 W=11 Wc=1 Oc=2 nc=1 events=2 : aacb aaa cccb cbcbaa ccbc
+J*excess 4.0000 G=26 OPT=21 W=21 Wc=2 Oc=4 nc=1 events=3 : cbaccaca cacaca cacaba abbb bccc cbba
+evals 2068176 maxJ 4.0000 max(I) excess 0.00

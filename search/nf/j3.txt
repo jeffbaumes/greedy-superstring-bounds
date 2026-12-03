@@ -1,0 +1,6 @@
+J*excess 2.0000 G=40 OPT=37 W=36 Wc=1 Oc=4 nc=1 events=2 : bbbbb bbbbaa babbbb bbbaaaababb abaabbabbabbb baabaaaaab babbaaabab
+J*excess 3.0000 G=28 OPT=23 W=18 Wc=2 Oc=10 nc=2 events=4 : bbbbb bababaabaaaa aaaabb aaaaaaa bbaab
+J*excess 4.0000 G=33 OPT=27 W=23 Wc=2 Oc=10 nc=2 events=4 : bbbbbb aaaabbb bbbaaababba aaaaaa abababbaaaa
+J*excess 5.0000 G=39 OPT=32 W=28 Wc=2 Oc=11 nc=2 events=4 : aaaabbbaababa aaaaaa abaaaa bbbbabbab babbaabaa abbbb bbbbbbb
+J*excess 6.0000 G=42 OPT=33 W=32 Wc=3 Oc=10 nc=2 events=4 : bababab bababbbbb aaaabbaaababab aaabbaaaaa aaaaaa aaaaaba aabaaaabb baaabb
+evals 2245544 maxJ 6.0000 max(I) excess 0.00

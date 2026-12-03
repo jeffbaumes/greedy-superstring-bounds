@@ -1,0 +1,2 @@
+JMexcess -2.0000 G=5 OPT=4 W=3 Wc=3 Oc=2 nc=2 O_M=2 : ba aa ab
+evals 3466249 maxJ -2.0000 max(I) excess 0.00

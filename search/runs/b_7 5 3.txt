@@ -1,0 +1,3 @@
+k=7 m=1 n=12 gain=0 Ov=0.75 score=1.93750 hub=~á~áfá cyc: ~á~áfáB@á~áfáB B~á~á@~á~áB~
+k=7 m=1 n=11 gain=1 Ov=1.00 score=2.00000 hub=Åhoxho cyc: ÅhoxhoB@hoxhoB BÅho@BÅhoBÅ
+done k=7 evals=1718759

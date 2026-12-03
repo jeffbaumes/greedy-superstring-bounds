@@ -1,0 +1,20 @@
+k=32 m=2 score=2.12676
+   [0<--1 l=0 p=32 b=6] Babcdefgcdehbcdehbcdefgcdehbcdef
+   [1<-0 l=9 p=22 b=6] Babcdefgcdehbcdehbcdef
+   [2<-0 l=15 p=17 b=11] Babcdefgcdehbcdef
+k=32 m=2 score=2.14493
+   [0<--1 l=0 p=32 b=7] Babcdefabcefabcefabcdefabcefabce
+   [1<-0 l=15 p=16 b=12] Babcdefabcefabce
+   [2<-0 l=11 p=21 b=7] Babcdefabcefabcefabce
+k=32 m=2 score=2.16176
+   [0<--1 l=0 p=32 b=10] Babcdaecdaecdaecdabcdaecdaecdaec
+   [1<-0 l=15 p=16 b=14] Babcdaecdaecdaec
+   [2<-0 l=13 p=20 b=10] Babcdaecdaecdaecdaec
+k=32 m=2 score=2.17910
+   [0<--1 l=0 p=32 b=20] Babcabcabcabcdabcabcabcabcabcdab
+   [1<-0 l=18 p=19 b=1] Babcabcabcabcabcdab
+   [2<-0 l=15 p=16 b=1] Babcabcabcabcdab
+k=32 m=2 score=2.19697
+   [0<--1 l=0 p=32 b=18] Bababababababacabababababababaca
+   [1<-0 l=15 p=16 b=0] Bababababababaca
+   [2<-0 l=17 p=18 b=0] Babababababababaca

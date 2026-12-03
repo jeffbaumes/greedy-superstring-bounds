@@ -1,0 +1,1 @@
+0.1667 G=14 TG=12 OPT=12  G/O=1.167 TG/O=1.000 : cb ccc ccaccac acacc

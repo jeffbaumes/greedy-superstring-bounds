@@ -1,0 +1,15 @@
+k=9 m=3 score=1.96667
+   [0<--1 l=0 p=9 b=3] Babcabdbe
+   [1<-0 l=2 p=7 b=3] Babcabe
+   [2<-0 l=2 p=8 b=3] Babcabbe
+   [3<-0 l=5 p=6 b=4] Babdbe
+k=9 m=3 score=2.00000
+   [0<--1 l=0 p=9 b=6] Babccdbcc
+   [1<-0 l=3 p=5 b=0] Babcc
+   [2<-0 l=7 p=8 b=6] Bbccdbcc
+   [3<-2 l=1 p=7 b=6] Bbccdbc
+k=9 m=3 score=2.03704
+   [0<--1 l=0 p=9 b=0] Babcbbbcb
+   [1<-0 l=1 p=7 b=0] Babcbbb
+   [2<-0 l=3 p=5 b=2] Babcb
+   [3<-1 l=2 p=6 b=1] Babcbb

@@ -1,0 +1,10 @@
+k=7 m=3 score=1.95833
+   [0<--1 l=0 p=7 b=5] Babcdde
+   [1<-0 l=0 p=6 b=5] Babcdd
+   [2<-0 l=4 p=6 b=5] Bacdde
+   [3<-1 l=1 p=5 b=0] Babcd
+k=7 m=3 score=1.96000
+   [0<--1 l=0 p=7 b=1] Babcdef
+   [1<-0 l=4 p=6 b=1] Bacdef
+   [2<-0 l=2 p=6 b=1] Babcef
+   [3<-0 l=3 p=6 b=1] Babdef

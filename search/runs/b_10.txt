@@ -1,0 +1,7 @@
+k=10 m=1 n=15 gain=3 Ov=2.00 score=2.06667 hub=dabcddabc cyc: dabcddabcB@Bdabcddab Bdabc@abcBdabcB
+k=10 m=2 n=25 gain=2 Ov=3.00 score=1.96000 hub=dddabaddd cyc: dddabadddB@ddabadddB Bdddaddd@BdddadddB Bddaddd@BddadddBd
+k=10 m=2 n=23 gain=4 Ov=4.00 score=2.00000 hub=babdababd cyc: babdababdB@Bbabdabab Bbdababd@bdBbdabab Bbabd@dBbabdBba
+k=10 m=2 n=23 gain=4 Ov=3.00 score=2.04348 hub=babdababd cyc: babdababdB@abdababdB Bbdababd@BbdababdB Bbabd@dBbabdBba
+k=10 m=2 n=22 gain=5 Ov=4.00 score=2.04545 hub=babdababd cyc: babdababdB@abdababdB Bbababd@BbababdBb Bbabd@dBbabdBba
+k=10 m=2 n=22 gain=5 Ov=3.00 score=2.09091 hub=adbadadba cyc: adbadadbaB@badadbaBa Badba@BadbaBadb Badadba@BadadbaBa
+done k=10 evals=5309791

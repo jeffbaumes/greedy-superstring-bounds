@@ -1,0 +1,7 @@
+0.1250 G=9 TG=8 OPT=8  G/O=1.125 TG/O=1.000 : baa abba babab
+0.1429 G=40 TG=35 OPT=35  G/O=1.143 TG/O=1.000 : aababaabbbbaababaa aaaa babaabab bbabbabbbbbbbabaa
+0.2000 G=12 TG=10 OPT=10  G/O=1.200 TG/O=1.000 : ababa bba baab aaa
+0.2308 G=16 TG=13 OPT=13  G/O=1.231 TG/O=1.000 : bababa ababbbab aaba baa
+0.2353 G=21 TG=17 OPT=17  G/O=1.235 TG/O=1.000 : babba babbbabbb abbbbbabb aaa
+0.2500 G=15 TG=12 OPT=12  G/O=1.250 TG/O=1.000 : abaaa aaabab bababa babb
+0.2667 G=19 TG=15 OPT=15  G/O=1.267 TG/O=1.000 : bbaa baaaba abaabaa aabb aaaa

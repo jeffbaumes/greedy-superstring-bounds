@@ -1,0 +1,35 @@
+# Lean build output
+lean/.lake/
+# Python caches
+__pycache__/
+*.pyc
+# compiled search programs (sources are next to them)
+/search/block
+/search/model
+/search/neutral
+/search/nf/gvt
+/search/nf/ineq
+/search/nf/jm
+/search/nf/jstar
+/search/nf/lett
+/search/nf/nf
+/search/nf/nf2
+/search/nf/nf3
+/search/nf/nf3_fixed
+/search/nf/nf4
+/search/nf/nf5
+/search/nf/nf6
+/search/nf/nf7
+/search/nf/nf8
+/search/nf/nf8b
+/search/nf/nf9
+/search/nf/nfg
+/search/nf/oprime
+/search/nf/thm1
+/search/nf/thm2
+/search/nf/thm3
+/search/nf/thm3b
+/search/nf/thm3c
+/search/nf/thm4
+/search/tree
+/search/words

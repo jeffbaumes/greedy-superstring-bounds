@@ -1,0 +1,7 @@
+1.1000 G=11 TG=10 OPT=10  G/O=1.100 TG/O=1.000 : bc cba acabaac
+1.1053 G=21 TG=19 OPT=19  G/O=1.105 TG/O=1.000 : cccac accacbcaa bcaaaaaacc aca
+1.1429 G=8 TG=7 OPT=7  G/O=1.143 TG/O=1.000 : ba cabca ac
+1.1667 G=14 TG=12 OPT=12  G/O=1.167 TG/O=1.000 : bcb acbaacb bbac cbbba
+1.1818 G=13 TG=11 OPT=11  G/O=1.182 TG/O=1.000 : aaca caabacaa baa
+1.2000 G=12 TG=10 OPT=10  G/O=1.200 TG/O=1.000 : bac aacaac acaaa
+1.2500 G=15 TG=12 OPT=12  G/O=1.250 TG/O=1.000 : bba baaab aac aabaabaa

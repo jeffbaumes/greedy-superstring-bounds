@@ -1,0 +1,18 @@
+k=9 m=3 n=29 gain=3 Ov=4.00 score=1.96552 hub=baaabcba cyc: baaabcbaB@Bbaaabcb Bbabcba@BbabcbaB Bbaaaba@BbaaabaB Bbaaba@baBbaaba
+k=9 m=2 n=22 gain=2 Ov=2.75 score=1.96591 hub=baaabcba cyc: baaabcbaB@aaabcbaB Bbaaaba@baaabaBb Bbaaba@baabaBba
+k=9 m=3 n=29 gain=3 Ov=3.75 score=1.97414 hub=baaabcba cyc: baaabcbaB@aaabcbaB Bbabcba@babcbaBb Bbaaaba@baaabaBb Bbaaba@baabaBba
+k=9 m=1 n=16 gain=0 Ov=1.00 score=1.93750 hub=baaabcba cyc: baaabcbaB@aabcbaBb Bbaaaba@aaabaBba
+k=9 m=1 n=16 gain=0 Ov=0.75 score=1.95312 hub=baaabcba cyc: baaabcbaB@aaabcbaB Bbaaaba@baaabaBb
+k=9 m=1 n=15 gain=1 Ov=1.00 score=2.00000 hub=cbabbacb cyc: cbabbacbB@Bcbabbac Bcbacb@bBcbacbB
+k=9 m=2 n=23 gain=1 Ov=1.75 score=1.96739 hub=acaacaac cyc: acaacaacB@Bacaacaa Bacaaac@cBacaaac Baacaac@cBaacaac
+k=9 m=2 n=21 gain=3 Ov=3.00 score=2.00000 hub=aaaaabaa cyc: aaaaabaaB@aaaabaaB Baaaaa@BaaaaaBa Baabaa@BaabaaBa
+k=9 m=3 n=30 gain=2 Ov=2.75 score=1.97500 hub=cbbbcbbb cyc: cbbbcbbbB@bbbcbbbB Bcbbbbb@cbbbbbBc Bcbcbbb@cbcbbbBc Bcbbbcb@cbbbcbBc
+k=9 m=4 n=35 gain=5 Ov=6.00 score=1.97143 hub=cbbbcbbb cyc: cbbbcbbbB@bbbcbbbB Bcbcbbb@BcbcbbbB Bcbbbb@BcbbbbBc Bcbcbb@bBcbcbbB Bcbbbcb@BcbbbcbB
+k=9 m=4 n=35 gain=5 Ov=5.75 score=1.97857 hub=cbbbcbbb cyc: cbbbcbbbB@bbbcbbbB Bcbcbbb@cbcbbbBc Bcbbbb@BcbbbbBc Bcbcbb@BcbcbbBc Bcbbbcb@cbbbcbBc
+k=9 m=1 n=14 gain=2 Ov=1.00 score=2.07143 hub=aacbaacc cyc: aacbaaccB@Baacbaac Baacc@ccBaaccB
+k=9 m=2 n=21 gain=3 Ov=1.75 score=2.05952 hub=bcbbbcbc cyc: bcbbbcbcB@cbbbcbcB Bbcbc@BbcbcBbc Bbbbcbc@BbbbcbcB
+k=9 m=3 n=27 gain=5 Ov=4.75 score=2.00926 hub=babbbbba cyc: babbbbbaB@abbbbbaB Bbbbbba@BbbbbbaB Bbabba@babbaBba Bbbba@aBbbbaBb
+k=9 m=4 n=36 gain=4 Ov=4.75 score=1.97917 hub=cabaaaca cyc: cabaaacaB@abaaacaB Bcabaca@cabacaBc Bcaaaca@caaacaBc Bcaaca@BcaacaBc Bcabaaa@cabaaaBc
+k=9 m=3 n=27 gain=5 Ov=3.75 score=2.04630 hub=cbcbbbcb cyc: cbcbbbcbB@Bcbcbbbc Bcbcb@cbBcbcbB Bcbcbbb@cbcbbbBc Bcbcbb@BcbcbbBc
+k=9 m=4 n=34 gain=6 Ov=6.00 score=2.00000 hub=acaaacab cyc: acaaacabB@caaacabB Bacab@BacabBac Baaacab@BaaacabB Bacaaab@aabBacaa Baacab@BaacabBa
+done k=9 evals=2536113

@@ -1,0 +1,123 @@
+2.00000 D W=1 O=2 hceil=2.5000 runs=198 hits=198
+2.33334 B BC W=3 O=6 hceil=2.5000 runs=69 hits=69
+2.00000 w:1,2,1,3 AD B W=6 O=11 hceil=2.4167 runs=63 hits=63
+2.00000 w:1,3,1,3 AB D W=7 O=13 hceil=2.4286 runs=67 hits=67
+SKIP w:2,3,1,1 AB B hceil=2.3750
+SKIP w:3,5,1,1 AB B hceil=2.3462
+2.30769 w:5,4,1,1 AB B W=13 O=24 hceil=2.4231 runs=58 hits=58
+2.00000 B D BF W=4 O=8 hceil=2.5000 runs=37 hits=37
+2.16667 w:1,1,1,3 AB B D W=6 O=12 hceil=2.5000 runs=39 hits=39
+2.00000 w:1,2,1,2 AB B D W=7 O=12 hceil=2.4286 runs=34 hits=34
+2.00000 w:1,3,1,1 AB B D W=8 O=15 hceil=2.4375 runs=38 hits=38
+2.00000 w:1,3,1,3 AB B D W=10 O=19 hceil=2.4500 runs=37 hits=37
+2.14286 w:2,1,1,3 AB B D W=7 O=12 hceil=2.8571 runs=42 hits=2
+2.22222 w:2,2,1,3 AB B D W=9 O=18 hceil=2.5556 runs=39 hits=7
+SKIP w:2,3,1,2 AB B D hceil=2.4000
+SKIP w:3,1,1,2 AD B D hceil=2.3750
+SKIP w:3,2,1,2 AD B D hceil=2.3889
+2.27273 w:3,3,1,2 AB B D W=11 O=22 hceil=2.5000 runs=34 hits=34
+2.16667 w:1,2,1,1 AB AD D W=6 O=11 hceil=2.4167 runs=32 hits=32
+2.00000 w:1,3,1,3 AB AD B W=11 O=20 hceil=2.4091 runs=31 hits=31
+2.22222 w:2,2,1,1 AB B BC W=9 O=17 hceil=2.4444 runs=31 hits=31
+2.21429 w:2,3,3,1 AB B BC W=14 O=26 hceil=2.4286 runs=32 hits=32
+2.16667 B AB ABB W=6 O=12 hceil=2.5000 runs=28 hits=28
+SKIP B AB AFB hceil=2.3750
+2.16667 B BD BBD W=6 O=11 hceil=2.4167 runs=29 hits=21
+2.16667 D AD AAD W=6 O=11 hceil=2.4167 runs=28 hits=28
+2.22222 w:1,5,1,1 AAB AB B W=18 O=33 hceil=2.4167 runs=27 hits=13
+SKIP w:2,3,3,1 AB ACB B hceil=2.3125
+SKIP w:3,3,2,1 ABC B BC hceil=2.3125
+SKIP w:3,5,1,1 AAB AB B hceil=2.3125
+SKIP w:4,5,1,1 AAB AB B hceil=2.3704
+SKIP w:5,4,1,1 AAB AB B hceil=2.3519
+2.28572 B AB ABBB W=7 O=13 hceil=2.4286 runs=25 hits=24
+SKIP B BF BFFF hceil=2.3929
+SKIP B AAB AAAB hceil=2.3125
+SKIP B BCC BCCC hceil=2.3125
+SKIP w:3,4,1,1 AAAB AAB B hceil=2.2778
+SKIP w:5,4,1,1 AAAB AAB B hceil=2.2568
+SKIP BC BCC BCCC hceil=2.3889
+SKIP w:4,5,1,1 AAAB AAB AB hceil=2.3718
+SKIP w:3,2,1,1 AAB AABAB AB hceil=2.3846
+SKIP w:4,5,1,1 AAB AABAB AB hceil=2.3636
+2.16667 B D AB BD W=6 O=12 hceil=2.5000 runs=21 hits=21
+2.14286 B D AB AAB W=7 O=13 hceil=2.4286 runs=17 hits=17
+2.14286 B D AB ADB W=7 O=13 hceil=2.4286 runs=19 hits=18
+SKIP B D BD AAB hceil=2.3571
+2.00000 B D BD BBF W=7 O=13 hceil=2.4286 runs=20 hits=15
+2.00000 B D BD DDF W=7 O=13 hceil=2.4286 runs=20 hits=20
+2.00000 B D BF BDD W=7 O=13 hceil=2.4286 runs=19 hits=19
+2.00000 B D BF DDF W=7 O=13 hceil=2.4286 runs=19 hits=13
+2.00000 B D DF BDD W=7 O=13 hceil=2.4286 runs=20 hits=19
+2.00000 B D DF DDF W=7 O=13 hceil=2.5000 runs=20 hits=19
+2.12500 B AB AD ABB W=8 O=15 hceil=2.4375 runs=18 hits=17
+SKIP B AD BD AAD hceil=2.3750
+2.00000 B BD BF BFF W=8 O=14 hceil=2.4063 runs=17 hits=1
+SKIP B BF DF BFF hceil=2.3750
+2.25000 B D BD BBBD W=8 O=15 hceil=2.4375 runs=16 hits=9
+2.00000 D BF DF DDF W=8 O=15 hceil=2.4375 runs=18 hits=17
+2.11111 B D ABB ABBB W=9 O=17 hceil=2.4444 runs=16 hits=16
+SKIP B AB AAB AABB hceil=2.4000
+2.10000 B AB ABB ABBB W=10 O=20 hceil=2.5000 runs=14 hits=14
+2.00000 B BF BBF BBFF W=10 O=18 hceil=2.4250 runs=14 hits=14
+2.10000 B BF BFF BFFF W=10 O=19 hceil=2.4750 runs=15 hits=8
+SKIP D AD ADD AAAD hceil=2.4000
+SKIP AB BD AAB AAAB hceil=2.3182
+2.18182 B AB AAAB ABBB W=11 O=20 hceil=2.4091 runs=13 hits=13
+SKIP B AB AAB ABABB hceil=2.3182
+SKIP B AB ABB AABAB hceil=2.3182
+SKIP D AAD ADD AADD hceil=2.3636
+SKIP B AAB AAAB AABB hceil=2.2917
+2.41667 B AB ABBB ABBBB W=12 O=23 hceil=2.4583 runs=11 hits=1
+   r=4 feasible=1 score(min slope,avg)=2.41667
+   r=6 feasible=1 score(min slope,avg)=2.41667
+   r=9 feasible=1 score(min slope,avg)=2.41667
+   r=12 feasible=1 score(min slope,avg)=2.41667
+   r=16 feasible=1 score(min slope,avg)=2.41667
+   r=20 feasible=1 score(min slope,avg)=2.41667
+   B d=6 [0/2+0|BBBBBB|0/2+0] len 6.000
+   AB d=3 [0/2+12|ABABA|1/2+2] len 5.500
+   ABBB d=5 [2/2+12|BBABBBABB|2/2+12] len 11.000
+   ABBBB d=9 [1/2+12|ABBBBABBB|2/2+12] len 10.500
+   tokens A:e12 f0 B:e9 f-1 C:e4 f0 D:e11 f-1
+   merges 0.1>1.3:2.000 1.1>2.3:2.000 2.1>3.3:2.000 3.1>0.3:2.000 0.3>0.1:1.000 1.3>1.1:1.000 2.3>2.1:1.000 0.2>3.1:1.000 3.3>2.2:1.000 2.2>3.2:1.000 1.2>0.2:1.000
+SKIP B AAB AAAB AAAAB hceil=2.3462
+2.46154 B AB ABBB ABBBBB W=13 O=24 hceil=2.4231 runs=10 hits=1
+   r=4 feasible=1 score(min slope,avg)=2.46154
+   r=6 feasible=1 score(min slope,avg)=2.46154
+   r=9 feasible=1 score(min slope,avg)=2.46154
+   r=12 feasible=1 score(min slope,avg)=2.46154
+   r=16 feasible=1 score(min slope,avg)=2.46154
+   r=20 feasible=1 score(min slope,avg)=2.46154
+   B d=7 [0/2+12|BBBBBBB|0/2+4] len 7.000
+   AB d=3 [2/2-9|ABABA|0/2+0] len 6.000
+   ABBB d=5 [2/2+2|BBABBBABB|2/2+12] len 11.000
+   ABBBBB d=9 [2/2+9|BBBBABBBBB|2/2+4] len 12.000
+   tokens A:e9 f0 B:e2 f-1 C:e10 f0 D:e6 f1
+   merges 0.1>2.1:2.000 1.1>3.1:2.000 3.1>0.1:2.000 2.2>1.1:2.000 2.1>2.3:1.000 0.2>1.3:1.000 1.2>0.3:1.000 3.2>3.3:1.000 2.3>1.2:1.000 3.3>2.2:1.000 0.3>0.2:1.000
+SKIP B AAB AAAB AAAAAB hceil=2.2857
+2.12500 B D AB AD BD W=8 O=15 hceil=2.4375 runs=14 hits=10
+2.11111 B D AB BD AAB W=9 O=17 hceil=2.4444 runs=12 hits=12
+2.11111 B D AB BD BBD W=9 O=17 hceil=2.4444 runs=13 hits=11
+SKIP B D AB AAB ABD hceil=2.4000
+SKIP B D AB AAB BDD hceil=2.4000
+2.20000 B D AB ABB ADD W=10 O=19 hceil=2.4500 runs=12 hits=10
+SKIP B D BD AAB BDD hceil=2.4000
+2.20000 B D BD ABD BDD W=10 O=19 hceil=2.4500 runs=13 hits=7
+SKIP B AB AD AAB ABD hceil=2.3636
+SKIP B AB AD AAD ABD hceil=2.3636
+2.18182 B AB AD ABB ADB W=11 O=20 hceil=2.4091 runs=11 hits=9
+SKIP B AB BD AAB ADB hceil=2.3636
+2.18182 B AB BD ABB ADB W=11 O=20 hceil=2.4091 runs=12 hits=3
+2.18182 B AB BD ADB BBD W=11 O=20 hceil=2.4091 runs=11 hits=6
+SKIP B AD BD AAD ADD hceil=2.3636
+2.18182 B AD BD ADB BBD W=11 O=20 hceil=2.4091 runs=10 hits=2
+SKIP B AB AAB AAD ABB hceil=2.3750
+2.09091 B D AB AD BD AAB W=11 O=21 hceil=2.4545 runs=5 hits=3
+2.16667 B D AB AD AAB AAD W=12 O=22 hceil=2.4167 runs=5 hits=4
+2.16667 B D AB AD AAB ADD W=12 O=23 hceil=2.4583 runs=5 hits=3
+2.00000 B D AB AD ABB ADB W=12 O=22 hceil=2.4167 runs=5 hits=5
+2.08334 B D AB AD ABD BBD W=12 O=22 hceil=2.4167 runs=5 hits=3
+2.08334 B D AB BD AAB ABD W=12 O=22 hceil=2.4167 runs=5 hits=2
+2.08334 B D AB BD AAB BDD W=12 O=23 hceil=2.4583 runs=5 hits=5
+SKIP B D AB BD AAD BBD hceil=2.3958

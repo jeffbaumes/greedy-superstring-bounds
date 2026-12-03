@@ -1,0 +1,4 @@
+0.6000 W=5 (G-O)/W=0.600 (TG-O)/W=0.600 G=11 TG=11 OPT=8  G/O=1.375 TG/O=1.375 : aaaaaa aaab baaa
+0.7143 W=7 (G-O)/W=0.714 (TG-O)/W=0.714 G=14 TG=14 OPT=9  G/O=1.556 TG/O=1.556 : aaaaaaa baaaaa aaaaab
+0.7500 W=8 (G-O)/W=0.750 (TG-O)/W=0.750 G=23 TG=23 OPT=17  G/O=1.353 TG/O=1.353 : aabaaab baaba aabaab baaabaa aaaaaaaa
+0.7778 W=9 (G-O)/W=0.778 (TG-O)/W=0.778 G=22 TG=22 OPT=15  G/O=1.467 TG/O=1.467 : baabaa aaabaaab aabaaabaaa abaab baba abab

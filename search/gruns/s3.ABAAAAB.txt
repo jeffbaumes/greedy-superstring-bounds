@@ -1,0 +1,5 @@
+ABAAAAB best=1.85715 at 2.5s runs=36 hits=36
+score=1.85715 T=7 m=2 host=ABAAAAB al=(1,14,0)(1,9,-1)
+   [1,4,0 | AAAABA'B'A'A' | 1,9,0] s=2 n=9
+   [0,0,0 | BA'B'A'A'A'A' | 1,9,0] s=6 n=7
+   merges: 0.1>0.0:6.0000 1.1>1.0:6.0000 2.1>2.0:6.0000

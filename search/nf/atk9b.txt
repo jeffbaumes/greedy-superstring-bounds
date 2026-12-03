@@ -1,0 +1,12 @@
+0.1089 ABABBB runs=7 hits=1 ev/s=10506 | all: J -0.3333 ratio 1.8750 | open runs 7706: J -0.4583 ratio 1.8333 | state J -0.4583 ratio 1.8333 open 0.000 chg 0.542 conf 1.8333
+0.2354 ABCBB runs=15 hits=1 ev/s=20337 | all: J -0.2000 ratio 2.0000 | open runs 4486: J -0.4000 ratio 1.8000 | state J -0.8000 ratio 1.4000 open 0.000 chg 0.400 conf 1.4000
+0.5198 ABABB runs=14 hits=1 ev/s=18653 | all: J -0.2000 ratio 2.0000 | open runs 21247: J -0.5500 ratio 1.7000 | state J -0.8000 ratio 0.6000 open 0.000 chg 0.000 conf 0.6000
+0.4973 ABBDB runs=8 hits=1 ev/s=12370 | all: J -0.2000 ratio 2.0000 | open runs 40921: J -0.2000 ratio 1.8000 | state J -0.4000 ratio 1.6000 open 0.000 chg 0.600 conf 1.6000
+0.4154 ABBB runs=20 hits=1 ev/s=17382 | all: J 0.0000 ratio 2.2500 | open runs 610: J -1.0000 ratio 1.7500 | state J 0.0000 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+0.3692 AABAB runs=12 hits=1 ev/s=14708 | all: J 0.0000 ratio 2.2000 | open runs 250: J -1.2000 ratio 1.4000 | state J 0.0000 ratio 2.2000 open 0.000 chg 0.000 conf 2.2000
+0.1012 AABABB runs=7 hits=1 ev/s=11308 | all: J -0.3333 ratio 1.8333 | open runs 221: J -0.7500 ratio 1.5000 | state J -0.3333 ratio 1.8333 open 0.000 chg 0.000 conf 1.8333
+0.4283 BBDD runs=12 hits=1 ev/s=15399 | all: J 0.0000 ratio 2.0000 | open runs 167: J -0.8750 ratio 1.7500 | state J 0.0000 ratio 1.5000 open 0.000 chg 0.000 conf 1.5000
+0.0032 ABB runs=19 hits=1 ev/s=23902 | all: J 0.0000 ratio 2.0000 | open runs 57: J -1.5000 ratio 1.5000 | state J -0.3333 ratio 2.0000 open 0.000 chg 0.000 conf 2.0000
+0.1455 ABBABB runs=21 hits=1 ev/s=13619 | all: J 0.0000 ratio 2.0000 | open runs 8: J -1.1250 ratio 1.5000 | state J -0.2500 ratio 1.6667 open 0.000 chg 0.000 conf 1.6667
+0.3268 A2B2B2 runs=18 hits=1 ev/s=17770 | all: J 0.0000 ratio 2.3333 | open runs 121: J -1.0833 ratio 1.6667 | state J 0.0000 ratio 2.3333 open 0.000 chg 0.000 conf 2.3333
+0.8406 ABABDD runs=12 hits=1 ev/s=10642 | all: J -0.1667 ratio 1.8333 | open runs 261: J -0.6250 ratio 1.8333 | state J -0.2500 ratio 1.8333 open 0.000 chg 0.000 conf 1.8333

@@ -1,0 +1,25 @@
+k=12 m=3 score=1.97500
+   [0<--1 l=0 p=12 b=10] Babaabcccdef
+   [1<-0 l=9 p=10 b=0] Baabcccdef
+   [2<-1 l=5 p=9 b=8] Baabccdef
+   [3<-0 l=8 p=9 b=0] Babcccdef
+k=12 m=3 score=1.97674
+   [0<--1 l=0 p=12 b=3] Babcbddefghi
+   [1<-0 l=8 p=10 b=5] Babddefghi
+   [2<-0 l=10 p=11 b=4] Bbcbddefghi
+   [3<-2 l=6 p=10 b=4] Bbcbdefghi
+k=12 m=3 score=2.05405
+   [0<--1 l=0 p=12 b=1] Babbbbabbbac
+   [1<-0 l=6 p=7 b=3] Babbbac
+   [2<-0 l=0 p=11 b=1] Babbbbabbba
+   [3<-2 l=4 p=7 b=3] Babbbba
+k=12 m=3 score=2.08571
+   [0<--1 l=0 p=12 b=0] Baaaaaaaaaba
+   [1<-0 l=1 p=10 b=0] Baaaaaaaaa
+   [2<-1 l=5 p=6 b=2] Baaaaa
+   [3<-0 l=6 p=7 b=2] Baaaaba
+k=12 m=3 score=2.09091
+   [0<--1 l=0 p=12 b=8] Baaabaaaaaba
+   [1<-0 l=7 p=8 b=0] Baaaaaba
+   [2<-0 l=5 p=6 b=0] Baaaba
+   [3<-1 l=6 p=7 b=1] Baaaaba

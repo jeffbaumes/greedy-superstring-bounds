@@ -1,0 +1,8 @@
+k=7 m=1 n=12 gain=0 Ov=0.75 score=1.93750 hub=abbcba cyc: abbcbaB@bbcbaB Babba@abbaBa
+k=7 m=2 n=17 gain=1 Ov=2.00 score=1.94118 hub=bcbaca cyc: bcbacaB@cbacaB Bbaca@aBbaca Bbcba@BbcbaB
+k=7 m=2 n=16 gain=2 Ov=2.75 score=1.95312 hub=bcbbbc cyc: bcbbbcB@Bbcbbb Bbbbc@cBbbbc Bbbc@bcBbbc
+k=7 m=3 n=21 gain=3 Ov=3.75 score=1.96429 hub=bcbbbc cyc: bcbbbcB@Bbcbbb Bbcbc@cBbcbc Bbbbc@BbbbcB Bbbc@cBbbcB
+k=7 m=2 n=17 gain=1 Ov=1.75 score=1.95588 hub=cbcacb cyc: cbcacbB@Bcbcac Bcacb@bBcacb Bcbcb@bBcbcb
+k=7 m=1 n=11 gain=1 Ov=1.00 score=2.00000 hub=ccabca cyc: ccabcaB@cabcaB Bcca@BccaBc
+k=7 m=4 n=25 gain=5 Ov=6.00 score=1.96000 hub=aaabbb cyc: aaabbbB@aabbbB Baaab@BaaabB Babbb@BabbbB Babb@abbBab Baab@BaabBa
+done k=7 evals=2706615

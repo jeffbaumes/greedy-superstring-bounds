@@ -1,0 +1,3 @@
+JMexcess -0.1364 G=22 OPT=22 W=3 Wc=3 Oc=19 nc=3 O_M=19 : dddddd cccccccc bbbbbbbb
+JMexcess -0.1250 G=24 OPT=24 W=3 Wc=3 Oc=21 nc=3 O_M=21 : bbbbbbbb cccccccc aaaaaaaa
+evals 2918305 maxJ -0.1250 max(I) excess 0.00
