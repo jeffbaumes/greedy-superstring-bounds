@@ -346,3 +346,10 @@ exactly the 2 positions covered by D alone (first and last letter), outside the 
 **To prove.** If a top-window level is absorbed by a loop c, then H has positions covered by D alone, at least one per absorbed level. Idea: absorption pins H between the loop's P and D's run with period w_c.
 The loop and D^inf share at most w_c + w_D - 2 letters (Fine-Wilf), so on the far side of D's run, at the closing break, there are letters only D covers.
 The number of absorbed levels is < w_D, so a gap of < w_D letters of D alone suffices.
+
+**The absorbed half of the dichotomy is FALSE (2026-12-03, top_adv.py).** Pad the resonant seed with Zcd and abW (or Zc and bW): H = ZcdabcdXdabcdaYabcdabW. Level 6 is still absorbed by one loop (shortfall 1),
+but every position of D's run is now covered by another string, so OPT - OPT(S_B) = 0. The deletion lemma pays nothing there.
+The bound itself is far from tight in these runs: greedy = OPT = 22, and the (THM2) ledger has slack 33 and 29. As in the doubly resonant runs, greedy inserts both loops and D is cut three times.
+**Corrected picture.** Absorbed top levels have only been seen in cycles cut at least three times, where greedy inserts the absorbing loops. Their payer is the ledger (insertion slack, lemma (II) in the credit form), not OPT - OPT(S_B).
+So the top window splits as: non-absorbed levels -> independent repeat-walk (cover side, Pivot lemma); absorbed levels -> (I) "absorbed => greedy inserts" plus (II) "insertion releases slack" (ledger side).
+The deletion lemma stays true and useful (it pays sm1-type hidden cases only through the walk, not by itself), but it is not the payer for absorption.
