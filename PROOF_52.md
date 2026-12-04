@@ -190,3 +190,126 @@ containment in H, substring-freeness and the overlap of every merge against the 
 2. nf13, private light cycles forced to be cut, 27 hosts x 4 settings x 60 s: 362 million evaluations with a private light cycle cut, 39 million with one in the open class. On every host the best (SHARP) score per block is at most -(one token), most often exactly minus the weight of one run
  (-1 token on 24 hosts, -2 on AABPP and A2BPP, -3 on A2P3P3, whose runs have weight 3). Best ratio 1.83, open 1.67. Observation, not proved: a private light cycle seems to cost the block at least its run length, since OPT must contain the run while W gains nothing.
  Weak point: the best instances found do not contain the mirror-split gadget working inside tightly hosted loops; they are a tight part and an unconnected light part. At most 11 strings per block, 4-block slopes. Cycles with w comparable to o are only covered through ordinary gap words.
+
+## The open class, fifth attempt: hosting through Rauzy graphs (2026-12-03; by hand, not closed)
+Goal: put the missing slack into the cycle-cover inequality instead of the ledger, as the fourth attempt says a proof must.
+
+**How the cover inequality counts.** For a superstring H and a level m, let R_m be the Rauzy graph of H (vertices: factors of length m-1, edges: factors of length m). H's walk connects it, so
+its cycle rank is beta_m = f(m) - f(m-1) + 1, with f(m) the number of distinct factors of length m, and sum_{m=1..K} beta_m = f(K) - 1 + K <= |H|. A cycle c is *active* at level m if w_c <= m <= o_c + 1.
+Then every window of length m of c's periodic word lies in one string of c (consecutive overlaps are >= o_c), so its Rauzy cycle Gamma_c is in R_m. Active cycles are independent in the cycle space.
+Summing over m gives sum_c (o_c - w_c + 2)^+ <= |H|, which is `cover_ineq`.
+
+**Target (LV2).** Count each open cycle with m_D = 2 as active at levels w_D <= m <= charge_D + 1 instead of o_D + 1. Then sum_B o_D + sum_{C} charge_D + sum_{open} charge_D <= OPT + W, and with the Theorem
+2|G| <= 2 OPT + 3W <= 5 OPT. So **(LV2) proves greedy <= 5/2 for every run in which each cycle is cut at most twice.** We need one extra independent cycle in R_m at each level max(o_D, w_D) + 1 < m <= charge_D + 1.
+
+**Lemma A (every cut edge has a split edge at least as large).** By the Theorem's structure each cut edge f of a non-B cycle is either (i) the cut at entry, split by the entry edge, or (ii) split in step (d), by an E2 edge at
+its head (X -> b) or tail (y -> Z), or (iii) split in step (c)/(e) by an edge that wraps a node, not at f's ends. In every case that edge is earlier than f, so its overlap is v >= o(f) (claim (6)). (i) and (ii) are *direct* splits.
+(iii) happens: in the seed instance, with the run that cuts all three edges of D, the closing edge (overlap 4) is split by the wrap edge cdabcd -> abcdab (overlap 4), and its overlap word occurs only once in the optimal H.
+
+**Lemma B (a direct split makes the overlap word repeat).** Let f = (y -> b) have o = o(f) >= w_D, split directly by X -> b with v = ov(X, b) >= o. Put P = b[0..o). Then in every common superstring H, P occurs at two
+different positions, unless X is a factor of D^inf lying, in D's phase order, strictly between y and b. The mirror case, y -> Z, is the same.
+*Proof.* P is a suffix of y and, since b[0..v) is a suffix of X, a factor of X at offset |X| - v. Take occurrences of y and X in H and suppose their P sit at the same position i. Then y ends at i + o and X at i + v.
+If v = o, one is a suffix of the other (X != y, otherwise f was taken). If v > o and X starts no later than y, y is inside X. Otherwise X starts after y. Then H[start(X), i + o) lies inside y and H[i, i + v) = b[0..v);
+both have period w_D in D's phase and they share H[i, i + o), of length o >= w_D. So X is a factor of D^inf, starting after y and ending before b ends (b is not inside X). QED
+In the exception, ov(y, X) >= |X| - v + o > o, so MGREEDY rejected y -> X, and X's M in-edge has overlap > o(f).
+
+**Consequence.** For m <= o + 1, P spans a path in R_m that H's walk passes twice. The part of the walk in between is a closed walk C_f. Each such C_f adds 1 to beta_m, **provided it is independent of the active cycles'
+Gamma_c** (and of the other C_f'). For m_D = 2 both cut overlaps exceed max(o_D, w_D), so a direct split of either cut edge gives the extra cycle at every level the target needs.
+
+**Lemma C (a single cycle cannot absorb C_f, except in a window).** If C_f is a multiple of Gamma_c for an active c != D, the walk stays on Gamma_c (each vertex has one out-edge there), so H between the two copies of P
+has period w_c, and P has periods w_c and w_D. If o(f) >= w_c + w_D - gcd, Fine-Wilf gives period gcd; as o(f) > w_D and D's word is primitive, gcd = w_D. Then o(f) >= w_c, c's word has period w_D, and so it is D's word,
+contradicting distinct primitive words of distinct MGREEDY cycles. So absorption needs **o(f) - w_D + 2 <= w_c <= o(f) + 1** (the second inequality from activity at m <= o(f) + 1).
+In the direct split X -> b, M rejected X -> b, so (apart from a tie with f itself) X's M out-edge has overlap >= v. Then X's cycle c contains P in its periodic word, as Lemma C's resonance needs.
+Concretely, the dangerous loop has period close to the cut overlap and a word that is D's word plus a short insertion (e.g. w_c = w_D + 1 with w_D < o(f) <= 2 w_D - 1).
+
+**What is still open in this route.**
+1. Stealer X a factor of D^inf between y and b (Lemma B's exception).
+2. Cut edges of an m = 2 open cycle split only by a wrap move (Lemma A (iii)). Not seen in the checks, not excluded.
+3. Independence beyond a single cycle: C_f in the span of several Gamma_c and other C_f'. Lemma C only excludes multiples of one cycle.
+   The resonant loop (period in [o(f) - w_D + 2, o(f) + 1], word containing P) is the first case to attack, by hand or as a construction target.
+4. m_D >= 3: a per-level count gives at most sum over non-maximal cuts of (o(f) - max(o_D, w_D)), which is less than charge_D - max(o_D, w_D). In the seed's three-cut run (charge 9, cut overlaps 5, 5, 4) the
+   per-level form fails at levels 8 to 10, although (LV)'s total holds there with room (9 <= 26). Cycles cut three or more times need another argument or another target.
+
+**Checks** (search/nf/lv_check.py, lv_gadgets.py; exact OPT, optimal H rebuilt and checked; small and isolated, so they check the lemmas' statements, not the extremal regime). Seed, both sm_check.py instances
+and 18 run shapes from the gadget2 family: every direct split's P occurs at least twice in H (Lemma B), and with only m <= 2 cycles beta_m >= #active (LV2 counting) at every level. Lemma A (iii) seen only with m = 3.
+
+### The resonant loop (2026-12-03; not closed)
+**One cut is enough.** For m_D = 2 the target asks for one extra independent cycle per level, and either cut edge can supply it. So (LV2) can fail at level m only if *both* cut edges are absorbed there.
+By Lemma C, a single cycle can absorb cut f only at levels m >= w_c >= o(f) - w_D + 2. So single-cycle absorption of both cuts is impossible at levels
+m <= min(o_1, o_2) - w_D + 1. In the target range that leaves only the top w_D - 1 levels or fewer, i.e. the levels at least min(o_1, o_2) - w_D + 2. (Absorption by several cycles together is still item 3 above.)
+
+**What absorption means.** C_f is a multiple of Gamma_c exactly when H, from y's copy of P to the stealer's copy, has period w_c: H routes y through the loop. Two kinds:
+- *Trivial*, w_c in {o, o+1}: any P lies in a word of period >= |P|. The typical loop is P s P (s a short gap), which starts with y's suffix and ends with b's prefix, so it can be **inserted** at the junction y -> loop -> b.
+- *Non-trivial*, w_c < o: P must have periods w_D and w_c with o <= w_c + w_D - 2. Example: D word abac, loop word abacab, P = abacaba. Activity (o_c >= m - 1 >= w_c - 1) forces the loop strings to be long.
+  In this example a loop string of period 6 that ends with P and has self-overlap >= 5 must start inside the stretch it shares with D^inf, so its overlap with y is at least 5. The loop is then nearly insertable too. Observed in one example, not proved in general.
+
+**Doubly resonant runs leave m = 2.** If both loops are insertable, greedy inserts both (y_1 -> L_1 -> b_1 and y_2 -> L_2 -> b_2 are taken at the cut overlaps). That joins D's two arcs, so D's closing edge would close a cycle and is rejected: D is cut three
+times (a wrap split, Lemma A (iii)). Checked on every doubly resonant instance built (lv_res.py, lv_res2.py, lv_res3.py: seed variants, gadget2 family with the loop gap removed, w = 6, 8, 12, the abac example):
+m = 2 never occurs, and with one loop resonant and one not, (LV2) holds at every level. On the seed with both loops P s P, greedy = OPT = 20. Hand explanation only for insertable loops. Not shown: that absorption at both cuts *forces* insertion in G.
+
+**Consequence.** On the evidence, the resonant loop does not break (LV2) for cycles cut twice; it pushes D into the cut-three-times class, where greedy is close to optimal on these runs but the ledger charges 2w + charge.
+So the m >= 3 class (item 4) is now the main gap: there the slack is in the ledger (greedy ~ OPT), not in the cover inequality, the opposite of the m = 2 situation.
+Next for m = 2: prove "both cuts absorbed => both loops insertable in G => m_D >= 3", starting from the activity bound o_c >= w_c - 1 and the shared stretch of D^inf and T_c, which has length <= w_c + w_D - 2.
+
+### Cycles cut three or more times (2026-12-03; not closed)
+**Reduction target (THM2).** 2|G| <= OPT(S_B) + 2W + sum_B o_D + sum_{D not in B} o2_D, where o2_D is the second-largest cut overlap (charge_D for m = 2, 0 for m = 1). With (LV2) at T_D = o2_D, supplied by the two largest
+cuts through Lemma B exactly as for m = 2, it gives 5/2 for every run. Evidence for (THM2) (m3_check.py): never violated on the seed, the resonant seed, sm1, the abac example, or 25 small random
+sets hill-climbed for 60 steps each on its excess (best 0). Weak evidence; it only rules out easy counterexamples.
+Partial support by hand: the third attempt's one-lap argument (all cuts made at once, comparable lengths) costs 3w for any m. That is at most 2w + o2 whenever o2 >= w, which holds for every open cycle.
+
+**The per-level cover count with T = o2 fails exactly when the two largest cuts are both absorbed.** Resonant seed (loops P s P at both large cuts): fails at level 6. Abac example: fails at level 8. In both, greedy = OPT, the
+(THM2) right side exceeds 2|G| by 25 and 31, and the total of (LV) holds with room (5 <= 20, 9 <= 24). So in the doubly absorbed case the slack is entirely on the ledger side: greedy inserts the loops,
+and those merges (y -> L, L -> b at the cut overlap) release about 2 o per loop in the credit potential, which the path ledger records only as "no increase".
+
+**Conclusion for the route.** The two halves cannot be closed separately:
+- cover side (Rauzy levels): pays for D at every level where some large cut is not absorbed;
+- ledger side: has slack exactly where the cuts are absorbed (loops inserted), as the doubly resonant runs show.
+A proof of 5/2 along these lines needs one potential that moves the released merge slack (credit form, third attempt) to the levels where the cover count fails. There is no direct tie yet:
+absorption is a property of H, insertion a property of G. The step to prove is: if both large cuts of D are absorbed in an optimal H, then greedy's merges at D's junctions release at least o2 - max(o_D, w_D).
+
+### Combined potential: what it must pay (2026-12-03; not closed)
+**The Rauzy route alone gains nothing.** For an open cycle with M = max(o_D, w_D), Lemmas B and C give D its extra cycle at every level M + 2 <= m <= o2 - w_D + 1 (modulo independence from several cycles).
+Only the top min(w_D, o2 - M) levels can be lost to absorption. Through the corollary this gives |G| <= 5/2 OPT + 1/2 sum_open min(w_D, o2 - M), which is no better than the second attempt's
+|G| <= 5/2 OPT + 1/2 sum_open min(o_D, w_D). So the route helps only if the absorbed top levels are paid: at most w_D units per open cycle, and only when both large cuts are absorbed at those levels.
+
+**The payer splits into two lemmas.**
+- (I) *Insertion.* If an optimal H absorbs both large cuts of D, then greedy inserts the absorbing loops at both junctions (y -> L -> b). Then D's arcs are joined, so a further edge of D (the closing edge) is cut.
+  So a cycle cut exactly twice never has both cuts absorbed, and (LV2) holds for it level by level.
+- (II) *Insertion slack.* Each greedy insertion consists of two merges at overlap >= o > w_D. In the credit potential (third attempt) a merge releases its overlap unless it drops a self-link. If one of the two merges does not drop one,
+  it pays the absorbed levels (<= w_D) of that cycle. This is local; the case to check by hand is both merges dropping self-links.
+(I) and (II) together, with (THM2), (LV2) and multi-cycle independence, give 5/2. (I) is the real claim: it links a property of H (absorption) to one of G (insertion).
+
+**Evidence for (I)** (ins_check.py): 12 hill-climbs of 120 steps from the seed, resonant and abac instances, maximising the per-level deficit over runs in which every cycle is cut at most twice: never positive.
+The best runs have one loop resonant (period o + 1) and the other not. Together with lv_res*.py: whenever both loops were resonant, D was cut at least three times.
+**Hand status of (I).** For trivial resonance (w_c = o + 1, absorbed at level o + 1), absorption means H contains y's P followed by (s P)^k, s one letter, so H reads y then the loop at the junction.
+Missing: that some string of the loop starts with P (so greedy has the edge y -> L at overlap >= o) and that greedy takes it before the junction is otherwise used.
+
+### Toward (I): hubs and bridges (2026-12-03; by hand, partial)
+Setting: D open, cut exactly twice, f_1 = (t_2 -> b_1), f_2 = (t_1 -> b_2), o_i = o(f_i) > M = max(o_D, w_D), y_i = t_{3-i}, P_i = b_i[0..o_i). The closing edge (overlap o_D) is not cut,
+so it is in G, and the arcs A_1 = b_1..t_1, A_2 = b_2..t_2 are G-paths. Say the closing junction q -> r lies in A_1.
+
+**Absorption is half an insertion.** For a head split X -> b (greedy has the loop's *exit*), absorption with y's P first means that in H the text after y's P continues with the loop's period:
+H has the loop's *entrance* at y. For a tail split y -> Z (greedy has the entrance), absorption puts the exit Z ... b in H. So in an absorbed cut, greedy and H each hold one side of the same insertion.
+(The other order, stealer's P first, forces |y| - o <= w_D - 1 by Fine-Wilf: no contradiction, since consecutive starts on D differ by less than w_D anyway.)
+
+**Hubs.** Hub i: *sources* = strings ending with P_i, *sinks* = strings starting with P_i. Every source -> sink edge has overlap >= o_i > o_D, so all of them are scanned before D's closing edge.
+
+**Lemma H1 (D never blocks a hub edge by a cycle).** While the closing edge q -> r is untaken, r has no G in-edge: in an m = 2 run its in-edge is the closing edge. A G-path from a non-D string to y_i must enter D at b_1 or b_2,
+the only D strings whose in-edge is not a D edge. From b_1 it can only reach q (the arc stops at the closing junction), never y_1 = t_2 or y_2 = t_1. From b_2 it reaches y_1 = t_2.
+So a hub edge s -> t can be rejected as cycle-closing only through loops, or through a *cross loop*: a G-path from a hub-1 sink to a hub-2 source, then into b_2 and along A_2 to y_1.
+
+**Lemma H2 (perfect hub => bridge).** Call hub i *clean* if its sinks are b_i and starts of B-loops, its sources y_i and ends of B-loops, and each such loop's greedy path runs from its start (a sink) to its end (a source).
+If greedy's hub edges match all sources and sinks of a clean hub, then starting from y_i and following match edges and loop paths gives a G-path y_i -> ... -> b_i (a *bridge*).
+It cannot cycle among loops (greedy never closes a cycle), and it can only stop at b_i, the one sink that is not a loop start.
+**Lemma H3 (two bridges => a third cut).** Bridges at both junctions, together with A_2 and the two pieces of A_1, form a G-path from r to q before the closing edge is scanned. So greedy rejects it as cycle-closing,
+and D is cut at least three times. (This is what happened in every doubly resonant instance: greedy = OPT on the resonant seed.)
+
+**So (I) reduces to (I'):** *if both cuts are absorbed in an optimal H, then both hubs are clean and greedy matches them perfectly.* A hub match fails only by
+- (a)/(b) *interference*: an edge u -> z or w -> v of overlap >= o_i from outside the hub takes a source's out-slot or a sink's in-slot. Then z (resp. w) contains P_i at an interior offset, so P_i has a further occurrence in H.
+  For the deficit to survive, that occurrence must also be joined to its neighbours by resonant periodic stretches;
+- (c) a cross loop (Lemma H1);
+- the hub not being clean: loops not in B, loop paths that do not start/end with P_i (in the trivial case o_c = v they do: the loop's start begins with the end's suffix of length o_c = v, which is b's prefix), non-trivial resonance, or other strings starting/ending with P_i.
+**Chain picture for the remaining work.** With deficit at level m, every two consecutive occurrences of P_i in H are joined by a stretch of an active resonant period: H reads P x_1 P x_2 ... P around them.
+y's copy has the D letter e before it and b's copy the D letter d after it. In the trivial case with gap letter s not in {d, e}, y's copy must therefore be the first occurrence and b's the last, so H inserts the loops between them.
+Every interfering string adds an occurrence that must fit into this chain.
+That is the case analysis left to do: show that an interfering string either fits the chain, and then is a loop string so the hub stays clean, or yields an unabsorbed pair, so there is no deficit.
