@@ -313,3 +313,36 @@ and D is cut at least three times. (This is what happened in every doubly resona
 y's copy has the D letter e before it and b's copy the D letter d after it. In the trivial case with gap letter s not in {d, e}, y's copy must therefore be the first occurrence and b's the last, so H inserts the loops between them.
 Every interfering string adds an occurrence that must fit into this chain.
 That is the case analysis left to do: show that an interfering string either fits the chain, and then is a loop string so the hub stays clean, or yields an unabsorbed pair, so there is no deficit.
+
+### Independence (2026-12-03)
+**The count Lean already proves is more general than its use.** `count_level` (Count.lean) counts, at level m, any list of cover cycles c with w_c <= m and *every length-m window of c's periodic word occurring in H*.
+Independence is built in: each cycle gives up its key-minimal window, and distinct cover cycles carry distinct words (`hnc`, from minimality). `cover_ineq` only uses it at levels m <= o_c + 1.
+Let lambda_c be the largest m with all of c's length-m windows in H (the set of such m is an interval, as windows of a longer length contain the shorter ones). Then the same proof gives
+ **(GC)** sum_c (lambda_c - w_c + 1)^+ <= |H|, with lambda_c >= o_c + 1 and lambda_c >= L_c - w_c + 1, where L_c is the longest factor of H that is a factor of c's periodic word.
+So **an open cycle D is counted at every level m <= L_D - w_D + 1 with no new independence argument.** L_D is at least the longest string of D, and D's strings have lengths |d_j| = o_j + s_j (overlap to the next string plus shift, sum of shifts w_D).
+For D's extension we need the levels up to o2 + 1. The only levels not covered are **m in (L_D - w_D + 1, o2 + 1], fewer than w_D of them** (L_D >= |y| > o1 >= o2). They are exactly the top window where absorption can happen.
+There H has no factor of D's periodic word of length m + w_D - 1, so all D strings are short (< o2 + w_D) and H does not merge them into a longer run.
+
+**Pivot lemma (for the top window, and for formalizing).** Let Z be a closed walk of H in R_m. Reduce Z against the active Gamma_c in increasing key order: while min-key edge of Z is some b_c (c's key-minimal window), subtract the right multiple of Gamma_c.
+Each step removes the minimum and adds only larger keys (b_c is the minimum of Gamma_c), so this stops. The result is 0 exactly when Z is in the span. Otherwise its minimum edge e* is no b_c, and the rest of its support joins e*'s
+endpoints through edges of larger key (a circulation minus one edge still connects that edge's endpoints). This is the hypothesis `count_level`'s connectivity induction uses, so e* can be removed as well: +1 at level m.
+Several open cycles: reduce all their walks together (Gaussian elimination in key order); the count rises by the rank gained.
+
+**Check** (rank_check.py; exact rank mod 1000003 in the cycle space of R_m(H); 89 target levels over seed variants, sm1, sm2, abac, 12 gadget2 variants with long and resonant loops):
+81 levels have Gamma_D present (counted by GC), 6 have an independent repeat-walk (all in sm1, top level), 2 are absorbed by a single loop (the doubly resonant seed and abac runs, D cut three times),
+**0 are absorbed by a combination of several loops**, and the active cycles were independent at every level.
+
+**What this changes.** Open item 3 (independence) is needed only inside the top window of fewer than w_D levels, the same window where absorption lives. Everything below it is done by (GC), which is a direct generalization of the Lean proof.
+The remaining problem is now entirely: the top window of an open cycle whose strings are all shorter than o2 + w_D. There, a repeat-walk must be shown independent (Pivot lemma), or absorbed only by single loops, which leads to (I').
+
+### The top window: two payers (2026-12-03; not closed)
+**Deletion lemma (proved).** Let k be the number of positions of H covered by strings of D only. No other string covers any of them, so cutting each maximal such block out of H keeps every other string as a factor.
+Hence OPT(S_B) <= OPT(S \ S_D) <= OPT - k. The corollary threw this away by using OPT(S_B) <= OPT.
+**Dichotomy (conjecture).** At every top-window level of an open cycle, either a repeat-walk is independent (Pivot lemma, cover side), or the level is absorbed and is paid by OPT - OPT(S_B) (ledger side).
+Summed: (number of absorbed top levels over all open D) <= OPT - OPT(S_B). With (GC), (THM2) and the Theorem this gives 2|G| <= 5 OPT.
+**Check** (top_check.py, same instances as rank_check.py): shortfall <= OPT - OPT(S_B) everywhere except three sm1 run shapes where OPT(S_B) = OPT (D's strings are covered by B strings);
+at exactly those levels rank_check found an independent walk. The absorbed cases (resonant seed, abac) have shortfall 1 and OPT - OPT(S_B) = 2. In the resonant seed H = cdabcdXdabcdaYabcdab, the 2 is
+exactly the 2 positions covered by D alone (first and last letter), outside the inserted loops. Only two absorbed instances: weak evidence.
+**To prove.** If a top-window level is absorbed by a loop c, then H has positions covered by D alone, at least one per absorbed level. Idea: absorption pins H between the loop's P and D's run with period w_c.
+The loop and D^inf share at most w_c + w_D - 2 letters (Fine-Wilf), so on the far side of D's run, at the closing break, there are letters only D covers.
+The number of absorbed levels is < w_D, so a gap of < w_D letters of D alone suffices.
