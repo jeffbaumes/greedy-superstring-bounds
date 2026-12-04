@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\charge}{\operatorname{charge}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\status}[1]{\textsf{[#1]}}
+
+\title{Worst-case bounds for the greedy shortest-superstring algorithm:\\
+new fixed-length lower bounds and a machine-checked $5/2$ bound\\ outside an open class}
+\author{Jeffrey Baumes\thanks{Work done with substantial assistance from Claude (Anthropic), which carried out
+searches, proofs and the Lean formalization under the author's direction.}}
+\date{December 2026 \quad (working draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The greedy algorithm for the shortest common superstring problem repeatedly merges two strings of maximum
+overlap. Its worst-case approximation ratio was long conjectured to be $2$. That conjecture was recently refuted, and
+the best known bounds are now $12/5 \le \rho \le 3$. We report three groups of results.
+(1)~For inputs of fixed string length $k$ we improve the lower bounds on the ratio $\rho_k$:
+$\rho_4 \ge 23/12$, $\rho_5 \ge 51/26$, $\rho_8 \ge 25/12$, $\rho_9 \ge 29/14$,
+$\rho_k \ge (9k+5)/(4k+6)$ for odd $k\ge 9$, and hence $\rho_k > 2$ for every $k \ge 8$.
+All limiting bounds are formalized in Lean~4 with exact optima.
+(2)~We prove, with a complete machine-checked proof in Lean~4 using no assumptions beyond the standard axioms, that greedy is a
+$5/2$-approximation on every execution outside an explicitly described class of executions (the \emph{open class}).
+The formalization includes the cycle-cover inequality.
+(3)~We reduce the open class further, give several negative results (natural strengthenings that are false, with explicit
+counterexamples), and isolate the remaining conjectures. Statements in (3) are proved by hand or conjectured, and are
+marked as such.
+\end{abstract}
+
+\paragraph{Status labels.} Every result carries one of the labels
+\status{Lean} (machine-checked in Lean~4, no \texttt{sorry}, standard axioms only),
+\status{hand} (proof by hand, not formalized),
+\status{computer} (verified by computer on explicit instances), or
+\status{conjecture}.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+
+Given a set $S$ of strings, the \emph{shortest common superstring} problem asks for a shortest string containing every
+member of $S$ as a substring. It is NP-hard and APX-hard. The \emph{greedy} algorithm repeatedly replaces two distinct current
+strings $s,t$ with maximum overlap by their merge, until one string remains. Ties may be broken arbitrarily, and
+worst-case ratios are taken over all tie-breaking choices. Its approximation ratio has been studied for decades.
+Blum, Jiang, Li, Tromp and Yannakakis~\cite{BJLTY} proved a bound of~$4$, and Kaplan and Shafrir~\cite{KS} improved it
+to $3.5$. The \emph{greedy conjecture} asserted that the ratio is~$2$.
+
+The conjecture was refuted by Chukhin, Gajjala, Harviainen, Kulikov, Mihajlin, Shibata and Smal~\cite{CGHKMSS}. They gave
+binary instances on which greedy is worse than optimal by a factor tending to $12/5$. They also proved greedy $\le 3$, using a tight
+cycle-cover inequality~\cite{CKMS,CGHKMSS}, showed that the cycle-cover variant MGREEDY has ratio exactly~$3$, and that
+TGREEDY is at most $5/2$.
+
+For strings of fixed length $k$, write $\rho_k$ for the supremum of $|\text{greedy}|/\OPT$ over sets of length-$k$ strings and
+all executions. Known before this work: $\rho_2=3/2$ and $\rho_3 = 9/5$~\cite{rho3,CGHKMSS}; $7/4\le\rho_4\le 5/2$ and
+$9/5\le\rho_5\le 3$ (Cazaux--Rivals, as cited in~\cite{CGHKMSS}); $\rho_k\ge 2$ for $k\ge 6$~\cite{CGHKMSS}. The first
+version of~\cite{CGHKMSS}, by Shibata alone, also proved $\rho_k\ge(9k+2)/(4k+4)$ for even $k\ge 10$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lccl}
+\toprule
+setting & lower bound & upper bound & source \\
+\midrule
+general greedy & $12/5$ & $3$ & \cite{CGHKMSS} \\
+TGREEDY & $12/5$ & $5/2$ & \cite{CGHKMSS} \\
+MGREEDY & $3$ & $3$ & \cite{CGHKMSS} \\
+$\rho_3$ & $9/5$ & $9/5$ & \cite{rho3,CGHKMSS} \\
+$\rho_4$ & $7/4\ \to\ \mathbf{23/12}$ & $5/2$ & this paper \\
+$\rho_5$ & $9/5\ \to\ \mathbf{51/26}$ & $3$ & this paper \\
+$\rho_8$ & $2\ \to\ \mathbf{25/12}$ & $3$ & this paper \\
+$\rho_9$ & $2\ \to\ \mathbf{29/14}$ & $3$ & this paper \\
+$\rho_k$, odd $k\ge 9$ & $2\ \to\ \mathbf{(9k+5)/(4k+6)}$ & $3$ & this paper \\
+$\rho_k$, even $k\ge 8$ & $(9k+2)/(4k+4)$ & $3$ & \cite{CGHKMSS} v1 for $k\ge10$; $k=8$ here \\
+\bottomrule
+\end{tabular}
+\caption{Bounds before and after this paper. Bold entries are new. Where the $\rho_8$, $\rho_9$ entries exceed the general
+formulas, they come from a block search (Section~\ref{sec:search}).}
+\end{table}
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Fixed-length lower bounds} (Section~\ref{sec:lower}). We prove a \emph{dense reduction}: on edge sets of
+balanced subgraphs of the de~Bruijn graph, greedy reduces to greedy on a set of base vertices. With it we build new families of instances
+(Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C}), and a block search gives three further bounds. Consequence:
+$\rho_k>2$ for every $k\ge 8$. \status{Lean}
+\item \textbf{Greedy $\le 5/2$ outside an open class} (Section~\ref{sec:upper}). A potential-function argument gives
+$2|G| \le \OPT(S_B)+2W+\sum_{B}o_D+\sum_D\charge_D$ for every execution, where the right side is read off a minimum-weight
+cycle cover. Together with the cycle-cover inequality, this yields $|G|\le\frac52\OPT$ whenever every cycle satisfies
+$\charge_D\le\max(o_D,w_D)$. The whole chain, including the cycle-cover inequality, is machine-checked. \status{Lean}
+\item \textbf{The open class} (Section~\ref{sec:open}). We give a bound with an additive error term, several false
+strengthenings with explicit counterexamples, and a reduction through Rauzy graphs of the optimal superstring. This
+leaves a small number of explicit conjectures. \status{hand}/\status{computer}/\status{conjecture}
+\end{enumerate}
+
+%======================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+All sets are \emph{substring-free}: no member is a substring of another. For strings $a,b$ (possibly $a=b$),
+$\ov(a,b)$ is the length of the longest proper suffix of $a$ that is a prefix of $b$. We use:
+\begin{itemize}[leftmargin=*]
+\item[(T)] $\ov(p,q)\ge \ov(p,s)+\ov(s,q)-|s|$;
+\item[(Mo)] (Monge) if $\ov(a,b)\ge\ov(a,d)$ and $\ov(a,b)\ge\ov(c,b)$, then $\ov(a,d)+\ov(c,b)\le\ov(a,b)+\ov(c,d)$.
+\end{itemize}
+Both are formalized for all strings (\lean{SCS.ov\_tri}, \lean{SCS.ov\_monge}). \status{Lean}
+
+\paragraph{Greedy and merged strings.} During a greedy run on a substring-free set, the current strings stay
+substring-free, and for distinct current strings $P,Q$ we have $\ov(P,Q)=\ov(\mathrm{last}(P),\mathrm{first}(Q))$
+(Lemma~\ref{lem:merge}). So a run is a sequence of edges of the overlap graph on $S$, taken in non-increasing overlap
+order, that never gives a node two out-edges or two in-edges, and never closes a cycle.
+
+\paragraph{Cycle covers.} MGREEDY scans the same edges without the cycle condition, and yields a cycle cover of minimum
+total weight $W\le\OPT$. For a cycle $D$ of the cover, $w_D$ is its weight: the sum of string lengths minus the sum of
+overlaps along $D$. All strings of $D$ are factors of a periodic word $T_D$ of period $w_D$. The cycle-cover inequality
+of~\cite{CKMS,CGHKMSS} states $\sum_D \max(o_D-w_D,0)\le \OPT$ in its basic form, where $o_D$ is the overlap of $D$'s
+closing (last) edge. The form we use is $\sum_D o_D\le \OPT+W$.
+
+%======================================================================
+\section{Fixed-length lower bounds}\label{sec:lower}
+
+\subsection{Common tools}
+Fix $k$ and put $d=k-1$.
+
+\begin{lemma}[merged strings]\label{lem:merge}
+Start greedy from a substring-free set. At every time the current strings are substring-free, and for distinct
+current strings $P,Q$, $\ov(P,Q)=\ov(\mathrm{last}(P),\mathrm{first}(Q))$. \status{hand}
+\end{lemma}
+\begin{proof}
+Induction on the merges. Let $Z=X\odot Y$ be a merge with maximum overlap $m$ and $A$ another current string. $Z$ is not
+inside $A$, since $X$ is not. If $A$ were inside $Z$, the occurrence would cross the junction and give $\ov(X,A)>m$.
+Next, $\ov(Z,A)<|Y|$, since otherwise $Y$ would be inside $A$. Hence $\ov(Z,A)=\ov(Y,A)$, and symmetrically $\ov(A,Z)=\ov(A,X)$.
+\end{proof}
+
+\begin{lemma}\label{lem:optlb}
+If $S$ consists of $n$ distinct strings of length $k$, then $\OPT(S)\ge n+d$.
+\end{lemma}
+
+\paragraph{Dense template.} Let $S$ be the edge set of a union of cycles in the order-$d$ de~Bruijn graph. A cycle is
+given by a primitive cyclic word $w$ with $|w|\le k$, and its edges are the $|w|$ length-$k$ windows of $w^\infty$. Fix for each
+cycle a \emph{base} $\beta_w$, a length-$d$ window of $w^\infty$, with the bases pairwise distinct. The \emph{closed walk
+string} $\hat w$ is the window of $w^\infty$ of length $|w|+d$ starting at $\beta_w$.
+
+\begin{lemma}[dense reduction]\label{lem:dense}
+Greedy may first build every closed walk string $\hat w$ by merges of overlap $d$. Afterwards, for distinct current
+strings $P,Q$, $\ov(P,Q)=\ov(\beta_P,\beta_Q)$, where $\beta_P$ is the base of the walk containing $\mathrm{last}(P)$
+and $\beta_Q$ that of the walk containing $\mathrm{first}(Q)$. Hence greedy then behaves exactly like greedy on the set of bases.
+Conversely, after greedy's overlap-$d$ phase every run has this form. If $S$ is the edge set of a connected balanced
+subgraph, then $\OPT=n+d$, and the output has length $n+G(V)$ with $G(V)=dm-\mathrm{Ov}$, where $\mathrm{Ov}$ is the total overlap greedy
+takes on the bases. \status{hand}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:merge}, $\ov(P,Q)=\ov(e,f)$ for edges $e,f$ that end in $\beta_P$ and start with $\beta_Q$. If
+$\ov(e,f)=d$ then $\beta_P=\beta_Q$, so $P$ and $Q$ contain the same walk, which is impossible. So $\ov(e,f)\le d-1$, and such
+an overlap is an overlap of the bases.
+\end{proof}
+
+\paragraph{Deficit form.} Write $\Delta = n-G(V)=\sum_j(|C_j|-d)+\mathrm{Ov}$. Identical blocks hung on a common hub give
+ratio $\to 2-\Delta_b/n_b$. The contributions are: a connector cycle of length $d+1$ through the hub costs~$+1$; a $d$-cycle
+with a base that overlaps nothing is neutral; a short cycle of length $p<d$ gains $d-p$ minus what its base overlaps cost.
+
+\subsection{\texorpdfstring{$\rho_4\ge 23/12$}{rho4 >= 23/12}}
+\begin{theorem}\label{thm:A}
+$\rho_4\ge 23/12$. \status{hand}, \status{Lean} (\lean{SCS.theoremA}, \lean{SCS.rho4\_ge})
+\end{theorem}
+\begin{proof}
+Let $k=4$, $d=3$, and alphabet $\{a,b,x_1,\dots,x_r\}$. Block $i$ (write $x=x_i$) has the cycles
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+cycle & edges & base & $\hat w$\\
+\midrule
+$xaba$ & $xaba,abax,baxa,axab$ & $xab$ & $xabaxab$ (7)\\
+$xaa$ & $xaax,aaxa,axaa$ & $xaa$ & $xaaxaa$ (6)\\
+$xba$ & $xbax,baxb,axba$ & $xba$ & $xbaxba$ (6)\\
+$xa$ & $xaxa,axax$ & $xax$ & $xaxax$ (5)\\
+\bottomrule
+\end{tabular}
+\end{center}
+so $n=12r$. The superstring $H=aba\cdot B_1\cdots B_r$ with $B_i=x\,b\,a\,x\,a\,a\,x\,a\,x\,a\,b\,a$ has length $12r+3$ and
+contains all edges, so $\OPT=12r+3$ by Lemma~\ref{lem:optlb}. Every base starts with its block letter, and $x_i$
+occurs elsewhere in a base only as the last letter of $xax$. So the only positive base overlaps are
+$xax_i\to(xab_i,xaa_i,xba_i)$, each of length~1. Greedy builds the walks, then merges the $xa$-walk into the $xaba$-walk with
+overlap~1 in each block. After that all overlaps are~$0$. The output has length $r(7+6+6+5)-r=23r$.
+\end{proof}
+
+\subsection{\texorpdfstring{$\rho_5\ge 47/24$}{rho5 >= 47/24}}
+\begin{theorem}\label{thm:B}
+$\rho_5\ge 47/24$. \status{hand}, \status{Lean} (\lean{SCS.theoremB}, \lean{SCS.rho5\_ge})
+\end{theorem}
+\begin{proof}[Construction]
+Let $k=5$. Block $i$ has the cycles $xabac$ (base $xaba$), $acx$ ($xacx$), $xabc$, $xbac$, $xacc$ and $xaac$ (each with
+base equal to its word): $n_b=24$ edges. The hub is $abac$, and $H=abac\cdot B_1\cdots B_r$ with
+$B_i=x\,b\,a\,c\,x\,a\,c\,c\,x\,a\,c\,x\,a\,a\,c\,x\,a\,b\,c\,x\,a\,b\,a\,c$ gives $\OPT=24r+4$. The only positive base
+overlap is $xacx_i\to$ (another base of block $i$), of length~$1$. The output has length $r(9+7+4\cdot 8)-r=47r$.
+\end{proof}
+
+\subsection{\texorpdfstring{A family for every $k\ge 8$}{A family for every k >= 8}}
+For $n\ge 0$ let $X_n$ be the alternating word of length $n$ over $\{x,y\}$ ending in $x$. Fix $s\ge 4$ and $e\ge 0$, put
+$k=2s+e$, $P=xaX_{s-3}$ and $Y=z^e$, with common letters $x,y,a,z$ and private letters $b_1,\dots,b_t$. Block $i$
+($b=b_i$) consists of the length-$k$ windows of the three cycles
+\[
+U=PbYPy,\qquad V=PbY,\qquad W=PyxbY=xaX_{s-1}bY,
+\]
+of lengths $k$, $s+e$ and $s+2+e$, so $n_b=4s+3e+2$. The bases are
+$U'=X_{s-4}bYxaX_{s-1}a$, $V'=aX_{s-3}bYxaX_{s-3}b$ and $W'=X_{s-4}bYxaX_{s-1}b$.
+For $e=0$ this is Shibata's block from the first version of~\cite{CGHKMSS}. Replacing the private letter by $bz^e$ is new.
+
+\begin{lemma}[base overlaps]
+For distinct bases, $\ov(U'_i,V'_j)=1$ for all $i,j$, and
+\[\ov(V'_i,U'_i)=\ov(V'_i,W'_i)=\ov(W'_i,U'_i)=s-3;\]
+all other overlaps are~$0$. \status{hand}, \status{Lean}
+\end{lemma}
+
+\begin{theorem}\label{thm:C}
+For every $s\ge 4$ and $e\ge 0$, with $k=2s+e$: $\rho_k\ge\dfrac{9s+6e+1}{4s+3e+2}$.
+For $e=0$ this is $(9k+2)/(4k+4)$ (now including $k=8$). For $e=1$ it is $(9k+5)/(4k+6)$, which is new: $k=9$ gives $43/21$, $k=11$ gives $52/25$.
+\status{hand} for $e\in\{0,1\}$; \status{Lean} for all $e\ge 0$ (\lean{SCS.C.theoremC}, \lean{SCS.C.rhoC\_ge}).
+\end{theorem}
+\begin{proof}[Proof outline]
+\emph{Optimum.} With hub $\gamma=YPyP$, the string $H=\gamma\, B_1\cdots B_t$, where
+\[B_i=[bYP]\,[bYP]\,[yx]\,[bYPyx]\,[aX_{s-3}],\]
+walks $U$, $V$ (one period), back on $U$, $W$ (one period), and back to $\gamma$. So
+$\OPT=t\,n_b+d$.
+\emph{Greedy.} Build the walks. Then, for each $i$, merge $\hat V_i\to\hat U_i$ with overlap $s-3$. This makes the other two
+$(s-3)$-entries of block $i$ unavailable, because they need ends that are now internal. Then chain the blocks through the
+entries $U'_i\to V'_{i+1}$ of overlap $1$. The remaining overlaps are $0$. The output has length
+\[t(10s+6e-1)-t(s-3)-(t-1)=t(9s+6e+1)+1.\]
+\end{proof}
+
+\begin{corollary}
+$\rho_k>2$ for every $k\ge 8$. \status{Lean} (\lean{SCS.rho\_gt\_two})
+\end{corollary}
+
+\subsection{Block search}\label{sec:search}
+A search over single-hub blocks (cycle words with chosen bases, a private letter $B$ per block) found three better
+bounds. Each is formalized with exact optimum for every number $r$ of blocks (\lean{NewBounds.lean}). \status{Lean}
+\begin{center}
+\small
+\begin{tabular}{llp{6.2cm}l}
+\toprule
+bound & hub & block (cycle word @ base) & strings / OPT / greedy\\
+\midrule
+$\rho_5\ge 51/26$ & $abaa$ & $Babaa@Baba$, $BBa@BBaB$, $Baa@aBaa$, $Bba@BbaB$, $BBaa@BBaa$, $Bbaa@Bbaa$, $Bbba@Bbba$ & $26r$ / $26r+4$ / $51r$\\
+$\rho_8\ge 25/12$ & $abababa$ & $abababaB@bababaB$, $Baba@BabaBab$ & $12r$ / $12r+7$ / $25r$\\
+$\rho_9\ge 29/14$ & $aacbaacc$ & $aacbaaccB@Baacbaac$, $Baacc@ccBaaccB$ & $14r$ / $14r+8$ / $29r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $k=8$ and $k=9$ blocks use a \emph{closing trick}. When two bases of a block overlap in both directions, greedy's merge
+in one direction makes the other one cycle-closing, so only one of the two is paid. This needs a short-cycle length of at least
+$2$, hence $k\ge 8$. At $k=5$, two private letters in one cycle ($BBa$, $BBaa$) add strings at no net cost.
+
+\paragraph{Explicit certificates.} Single finite instances are checked by kernel evaluation (\lean{decide +kernel}):
+36 strings of length 4 with $7|H|<4|g|$ (69 vs 39), 48 strings of length 5 with $9|H|<5|g|$, and 164 strings of
+length~8 with $2|H|<|g|$ (343 vs 171). A smaller simulated instance exceeds ratio~2 at $k=8$ with 122 strings.
+\status{Lean}, \status{computer}
+
+\paragraph{Searches without improvement.} \status{computer} Every search at $k=4$ ended at $23/12$, and at $k=5$ at
+$51/26$. At $k=6,7$ the searches reached exactly $2$. At $k=10$--$16$ and $18$ nothing exceeded Theorem~\ref{thm:C}, but those
+searches were short (about a minute each).
+
+%======================================================================
+\section{\texorpdfstring{Greedy is a $5/2$-approximation outside an open class}{Greedy is a 5/2-approximation outside an open class}}\label{sec:upper}
+
+\subsection{Set-up}
+Fix a greedy run $G$. Order all ordered pairs of strings, self-pairs included, by overlap, largest first. Within a tie,
+put the edges $G$ takes first, in the order it takes them. Scanning this order with the rule ``take an edge if both ends are free and no cycle
+closes'' reproduces $G$. Scanning without the cycle condition gives an MGREEDY run $M$ in \emph{the same order}, whose cycles form a
+minimum-weight cover of weight $W\le\OPT$. For a cycle $D$ of $M$:
+\begin{itemize}[leftmargin=*]
+\item $w_D$ is its weight, and $o_D$ the overlap of its last edge in the order (its \emph{closing} edge);
+\item $R_D=D\setminus G$ are its \emph{cut} edges, and $m_D=|R_D|\ge 1$;
+\item $D\in B$ if $m_D=1$ and the cut edge is the closing edge;
+\item $\charge_D=\sum_{f\in R_D}o(f)-\max_{f\in R_D}o(f)$, so it is $0$ if $m_D=1$ and the smaller cut overlap if $m_D=2$.
+\end{itemize}
+$S_B$ is the set of strings on cycles of $B$.
+
+\begin{theorem}\label{thm:main}
+For every greedy run, $2|G|\le \OPT(S_B)+2W+\sum_{D\in B}o_D+\sum_D\charge_D$.
+\status{hand}, \status{Lean} (\lean{SCS.FH.Run.main}, \lean{SCS.FH.greedy\_end\_to\_end})
+\end{theorem}
+
+\begin{corollary}\label{cor:52}
+If $\charge_D\le\max(o_D,w_D)$ for every cycle $D$, then $|G|\le\frac52\OPT$.
+This covers every run in which all cycles are cut once, and every cycle cut twice whose closing edge is cut or whose
+smaller cut overlap is at most $w_D$.
+\status{Lean} (\lean{SCS.FH.greedy\_five\_halves}, with no hypothesis beyond the run, the superstring and this condition)
+\end{corollary}
+\begin{proof}
+Let $U=\{D:m_D\ge2,\ w_D>o_D\}$ and let $C$ be the other cycles with $m_D\ge 2$. Then $\charge_D\le w_D$ on $U$ and $\le o_D$ on $C$.
+Apply the cycle-cover inequality to the strings of $B\cup C$; MGREEDY restricted to them is an MGREEDY run. This gives
+$2|G|\le\OPT+2W+(\OPT+W_{B\cup C})+W_U\le 2\OPT+3W\le 5\OPT$.
+\end{proof}
+
+\subsection{Proof of the main inequality (outline)}
+A \emph{node} is a path of strings. Its links are edges of $G$ and \emph{virtual} links, which are cut edges not yet split. $N$
+is the set of nodes. Initially $N$ holds, for each $D\in B$, the path $D$ minus its cut edge. Every other cycle \emph{enters}
+at its first incident edge of $E_2=G\setminus M$. The edges of $E_2$ are processed in order. The potential is
+\[
+\Psi=\|N\|+\OPT(N),
+\]
+where $\|N\|$ is the total length of the nodes and $\OPT(N)$ is the shortest path through them in any order. Structural claims (each
+\status{Lean}): an entering edge is earlier than every cut edge of its cycle; an unsplit virtual link is later than
+the edge being processed; every $E_2$ edge has an outer end; and distinct nodes overlap by at most the current overlap~$v$.
+
+\emph{Start:} $\Psi\le\OPT(S_B)+\sum_B(2w_D+o_D)$, by inserting one closed walk per node into an optimal path and using (T).
+\emph{Moves:}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item merge of two nodes: no increase (by (Mo));
+\item entry of a cycle $D$: increase at most $2w_D$;
+\item an edge joining a node's end to its own start: increase at most $o(f)$ for an unsplit link $f$ in it;
+\item an edge splitting a virtual link $f$ of another node: increase at most $o(f)$;
+\item as (d) within one node: increase at most $o(f)$.
+\end{enumerate}
+Each cut edge of a cycle not in $B$ is either the one at entry or is split exactly once, at cost at most its overlap, and the entry
+dominates all of them. At the end $N$ is a single node and $\Psi=2|G|$.
+
+\subsection{The cycle-cover inequality}
+For each cycle $c$ with $o_c\ge 1$, every window of length $m\le o_c+1$ of $T_c$ lies inside one string of $c$, because
+consecutive overlaps are at least $o_c$. In the Rauzy graph $R_m(H)$ of a superstring $H$, whose vertices are the factors
+of length $m-1$ and whose edges are the factors of length $m$, each such cycle gives a simple cycle
+$\Gamma_c$. Minimality of the cover makes the cycle words primitive and pairwise distinct. Removing from each active cycle
+its window of minimum key (base-$(|H|+1)$ value in $H$'s letter order) keeps $R_m(H)$ connected. Summing over $m$ gives
+$\sum_c(o_c-w_c+2)^+\le|H|$.
+\status{Lean} (\lean{SCS.FH.count\_level}, \lean{SCS.FH.cover\_ineq}). The formal proof follows the published idea, but uses
+minimal windows instead of Lyndon words and one induction on the key instead of edge deletions.
+
+%======================================================================
+\section{The open class}\label{sec:open}
+
+\begin{definition}
+A run is in the \emph{open class} if some cycle $D$ has $\charge_D>\max(o_D,w_D)$. For $m_D=2$ this means both cut overlaps
+exceed both $w_D$ and $o_D$.
+\end{definition}
+
+\begin{example}\status{computer}
+$D=\{abcdab,cdabcd,dabcda\}$, with $w_D=4$, cut overlaps $5,5$ and closing overlap $4$, together with the loops
+$xdabcdzxdabcd$ and $abcdacyabcdac$. Greedy cuts both $5$-edges of $D$, and $\charge_D=5>\max(4,4)$.
+\end{example}
+
+\subsection{What is proved}
+\begin{proposition}\label{prop:additive}
+If every cycle is cut at most twice, then $|G|\le\frac52\OPT+\frac12\sum_{D\ \text{open}}\min(o_D,w_D)$.
+\status{hand}
+\end{proposition}
+\begin{proof}[Idea]
+The strings of a cycle are ordered along $T_D$ with starts and ends increasing, so any two edge overlaps of $D$ differ by
+less than $w_D$. Hence $\charge_D-\max(o_D,w_D)<\min(o_D,w_D)$.
+\end{proof}
+This is below $3\OPT$ but is not a uniform improvement on~$3$.
+
+\paragraph{Generalized cover inequality.} For a cover cycle $c$ let $\lambda_c$ be the largest $m$ such that every
+length-$m$ window of $T_c$ occurs in $H$. The proof of \lean{count\_level} uses only this hypothesis. It gives
+\[
+\textstyle\sum_c(\lambda_c-w_c+1)^+\le|H|,\qquad \lambda_c\ge\max(o_c+1,\ L_c-w_c+1),
+\]
+where $L_c$ is the length of the longest factor of $H$ that is a factor of $T_c$. \status{hand} (an immediate
+generalization of the Lean proof; not yet formalized). For an open cycle this pays for all levels up to $L_D-w_D+1$, and
+$L_D\ge\max_{d\in D}|d|$. Only a \emph{top window} of fewer than $w_D$ levels below $\charge_D+1$ can remain unpaid.
+
+\begin{lemma}[repeat]\label{lem:repeat}
+Let $f=(y\to b)$ be a cut edge with $o=o(f)\ge w_D$, split by a greedy edge $X\to b$ with $\ov(X,b)\ge o$. Then in every
+superstring the word $P=b[0..o)$ occurs at two different positions, unless $X$ is a factor of $T_D$ lying strictly between $y$
+and $b$ in phase. The mirror case $y\to Z$ is symmetric. \status{hand}
+\end{lemma}
+
+\begin{lemma}[single-cycle absorption]\label{lem:absorb}
+If the closed walk of $H$ between the two occurrences of $P$ is a multiple of $\Gamma_c$ for an active $c\ne D$ at level $m$,
+then $o(f)-w_D+2\le w_c\le o(f)+1$. \status{hand} (Fine--Wilf and primitivity)
+\end{lemma}
+
+\begin{lemma}[pivot]
+Reducing a closed walk $Z$ of $R_m(H)$ against the active $\Gamma_c$ in increasing key order terminates. It ends at~$0$ exactly
+when $Z$ is in their span. Otherwise its minimum edge can be removed in addition, keeping $R_m(H)$ connected, so the count at
+level~$m$ increases by one. \status{hand}
+\end{lemma}
+
+\begin{lemma}[deletion]
+If $k$ positions of $H$ are covered only by strings of $D$, then $\OPT(S_B)\le\OPT(S\setminus S_D)\le|H|-k$. \status{hand}
+\end{lemma}
+
+\paragraph{Hubs and bridges.} \status{hand} Let $D$ be open and cut exactly twice. Hub~$i$ consists of the strings ending in
+($sources$) or starting with ($sinks$) the overlap word $P_i$ of cut $i$. All source$\to$sink edges have overlap greater than $o_D$,
+so they are scanned before $D$'s closing edge.
+(H1)~While the closing edge is untaken, $D$ cannot cause a hub edge to be rejected as cycle-closing, except through a
+path from a hub-1 sink to a hub-2 source.
+(H2)~If a hub contains only $D$'s two strings and loops of $B$, and greedy matches it perfectly, then greedy contains a path
+$y_i\leadsto b_i$ through loops.
+(H3)~If both hubs have such paths, $D$'s closing edge closes a cycle, so $D$ is cut at least three times.
+
+\subsection{False strengthenings}\label{sec:false}
+Each of the following natural statements would have completed a proof, and each is false. \status{computer}
+\begin{itemize}[leftmargin=*]
+\item \emph{(O$'$) Any one edge overlap per cycle sums to at most $\OPT+W$.} It passed $3\times10^8$ small evaluations but fails on
+hub-sharing gap-word blocks (leading order). With two edges per cycle it fails on
+$\{aabaaabaaaba,\ baaabaaabaaa,\ abaaabaaabaa,\ aaaa\}$ (excess~4).
+\item \emph{(JM) with the coupled cover:} $2|G|\le 2W+O_M+\OPT$, where $O_M$ is the total closing overlap of the MGREEDY cover
+in greedy's own order. It fails on hub-sharing blocks with host $ABBDB$. This was confirmed on expanded binary strings
+(80 strings) with excess $+1.75P$. With $O_M$ maximized over tie-breaking it survives.
+\item \emph{(SM) A ledger cost of $2w_D+\min(\charge_D,\max(o_D,w_D))$ per cycle, starting from the nodes and $D$'s strings.}
+False: on the 8 strings
+\begin{quote}\small\ttfamily
+abcdefabc, bcdefabcde, defabcdef, defdfddfbcdefabcddefdfddfbcdefabc,\\
+defabcdedefdfddfedefabcdedefdfddf, fdaaaadc, dbeffaeeffabc, defffafd
+\end{quote}
+the excess is $+2$. More generally, no argument that treats loops as single strings can prove $5/2$ in the open
+class: the proved cost $2w+\charge$ is tight at that level.
+\item \emph{Absorbed top levels are paid by positions covered only by $D$.} False: padding the instance
+$\{abcdab,\allowbreak\ cdabcd,\allowbreak\ dabcda,\allowbreak\ dabcdXdabcd,\allowbreak\ abcdaYabcda\}$ with $Zcd$ and $abW$ keeps a level absorbed while
+$\OPT-\OPT(S_B)=0$. There greedy is optimal and the ledger has slack~$33$.
+\item \emph{Replacing MGREEDY's cycles by greedy's culprits:} fails on $\{babababa,bbbababa,bababaa,aaa\}$.
+\end{itemize}
+
+\subsection{Remaining conjectures}
+\begin{conjecture}[second-largest cut]\label{conj:thm2}
+$2|G|\le\OPT(S_B)+2W+\sum_Bo_D+\sum_{D\notin B}o^{(2)}_D$, where $o^{(2)}_D$ is the second-largest cut overlap of $D$.
+\status{conjecture}. It was never violated in the checks. A one-lap argument proves it when all cuts of a cycle happen at once.
+\end{conjecture}
+\begin{conjecture}[insertion]
+If an optimal superstring absorbs both large cuts of an open cycle at some level, then greedy inserts the absorbing loops at
+both junctions, so the cycle is cut at least three times. Each such insertion releases at least $w_D$ in the credit form of
+the potential. \status{conjecture}
+\end{conjecture}
+Together with Conjecture~\ref{conj:thm2}, the generalized cover inequality, Lemma~\ref{lem:repeat} (including its
+exception) and the pivot lemma applied to the top window, these would give $|G|\le\frac52\OPT$ for every run.
+
+\subsection{Evidence}\status{computer}
+Theorem~\ref{thm:main} was simulated on about $1.55\times10^8$ small runs (exact optimum, random tie-breaking) with no violation.
+Hub-sharing attacks on gap-word blocks (several hundred million evaluations) found no violation of (SHARP), the per-cycle cost
+$2w_D+\min(\charge_D,w_D)$, and nothing above $12/5$. Inside the open class the best ratio found was $2.1$. All
+open-class instances we built have small ratio, often equal to~$1$. \emph{Limitation:} all of this evidence is from small or
+leading-order instances, not from the tight hub-sharing regime where a counterexample to $5/2$ would have to live.
+
+%======================================================================
+\section{Open problems and leads}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Close the open class}, via the conjectures above. Formalizing the generalized cover inequality and the
+deletion lemma is routine.
+\item \textbf{General lower bound beyond $12/5$.} The published values $9/4,7/3,19/8,12/5$ equal $(5n+4)/(2n+2)$ for
+$n=1,\dots,4$. In the gap-word model a tight chain has ceiling $\frac52-\frac{w_{\mathrm{leaf}}-w_{\mathrm{hub}}}{2W}$, which
+equals $29/12$ at $W=6$. A search found 46 blocks with ceiling exactly $29/12$, but the best ratio reached was $2.17$.
+The obstacle is greedy's second stage, which must recover exactly half of the remaining compression. Any run that greedy closes cycle by
+cycle is also a TGREEDY run, so this route cannot pass $5/2$.
+\item \textbf{$\rho_6>2$ or $\rho_7>2$?} The closing trick needs $k\ge 8$, and all searches at $k=6,7$ stopped at exactly~$2$.
+\item \textbf{Longer searches at $k=10$--$16$}, which were run for about a minute each.
+\item \textbf{Upper bounds for $\rho_4,\rho_5$}, via the dense reduction and the trail-cover method that settled $\rho_3$.
+\item \textbf{Dense limit.} In an integer model that ignores letters, tree-shaped blocks reach $5/2$. On actual words,
+hosting cycles of similar lengths forces near-periodicity, which reopens overlaps (Fine--Wilf).
+\end{enumerate}
+
+\paragraph{Artifacts.} All constructions, search programs and checkers are in the accompanying repository. The Lean~4
+development uses core Lean only (no Mathlib); the lower-bound part builds in about 30 seconds.
+
+\begin{thebibliography}{9}
+\bibitem{BJLTY} A.~Blum, T.~Jiang, M.~Li, J.~Tromp, M.~Yannakakis. Linear approximation of shortest superstrings.
+\emph{J. ACM} 41(4), 1994.
+\bibitem{KS} H.~Kaplan, N.~Shafrir. The greedy algorithm for shortest superstrings. \emph{Inform. Process. Lett.} 93(1), 2005.
+\bibitem{CGHKMSS} M.~Chukhin, K.~Gajjala, J.~Harviainen, A.~S.~Kulikov, I.~Mihajlin, Y.~Shibata, A.~Smal.
+The greedy superstring conjecture is false. arXiv:2609.01365 (v1 by Y.~Shibata; v2, Nov.~2026).
+\bibitem{CKMS} M.~Chukhin, A.~S.~Kulikov, I.~Mihajlin, A.~Smal. ECCC TR26-157, 2026.
+\bibitem{rho3} arXiv:2608.20018, 2026. \emph{[Authors and title to be filled in.]}
+\end{thebibliography}
+
+\end{document}

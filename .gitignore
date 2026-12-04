@@ -40,3 +40,7 @@ __pycache__/
 /search/nf/thm7
 /search/nf/nf12
 /search/nf/nf13
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
